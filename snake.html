@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELORA STUDIO | Snake</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --bg: #11110f;
+    --panel: #1b1a17;
+    --panel2: #24221d;
+    --gold: #b18b52;
+    --gold-light: #d3b47e;
+    --cream: #e8dfcb;
+    --muted: #918878;
+    --red: #713c36;
+    --border: #51432f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 30%, #29251d 0%, transparent 65%),
+        var(--bg);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.page {
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 35px 50px;
+    position: relative;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #443a2b;
+    padding-bottom: 20px;
+    gap: 12px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+}
+
+.logo span {
+    color: var(--cream);
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.small-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.small-btn:hover {
+    background: var(--gold);
+    color: #17140f;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: var(--gold-light);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.back-btn:hover {
+    background: var(--gold);
+    color: #17140f;
+}
+
+.heading {
+    text-align: center;
+    margin: 35px 0 25px;
+}
+
+.heading .number {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+.heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 75px);
+    letter-spacing: 7px;
+    margin: 5px 0;
+    color: var(--cream);
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 25px;
+    align-items: start;
+}
+
+.board-section {
+    background: linear-gradient(145deg, #201e19, #141310);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 20px 60px #0008;
+}
+
+.board-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.status {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 570px;
+    margin: auto;
+    background: #10110e;
+    border: 5px solid #725b38;
+    border-radius: 5px;
+    padding: 7px;
+    box-shadow:
+        0 0 0 2px #302719,
+        inset 0 0 25px #000;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #151712;
+    image-rendering: pixelated;
+}
+
+.overlay {
+    position: absolute;
+    inset: 7px;
+    background: #100f0de8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.overlay p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.main-btn {
+    background: var(--gold);
+    color: #17130d;
+    border: none;
+    border-radius: 4px;
+    padding: 13px 30px;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .2s;
+}
+
+.main-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.controls-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.control-btn {
+    background: #28251f;
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 11px 18px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.control-btn:hover {
+    background: #51432f;
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-card {
+    background: linear-gradient(145deg, #211f1a, #171612);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.big-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--gold-light);
+}
+
+.score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mini-stat {
+    background: #29261f;
+    padding: 13px 10px;
+    border-radius: 5px;
+}
+
+.mini-stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-bottom: 7px;
+}
+
+.mini-stat strong {
+    color: var(--cream);
+    font-size: 20px;
+}
+
+.decor {
+    text-align: center;
+    color: #745a35;
+    font-size: 27px;
+    letter-spacing: 12px;
+    padding: 12px 0;
+    opacity: .8;
+}
+
+.tip {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 2.2;
+}
+
+.tip strong {
+    color: var(--gold-light);
+}
+
+.touch-area {
+    display: none;
+    margin: 22px auto 0;
+    max-width: 210px;
+}
+
+.touch-area.visible {
+    display: block;
+}
+
+.dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 58px);
+    grid-template-rows: repeat(2, 55px);
+    gap: 7px;
+    justify-content: center;
+}
+
+.dpad button {
+    background: linear-gradient(145deg, #373127, #211e19);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    border-radius: 7px;
+    font-size: 23px;
+    touch-action: none;
+    user-select: none;
+}
+
+.dpad button:active {
+    background: var(--gold);
+    color: #17130d;
+}
+
+.dpad .up {
+    grid-column: 2;
+}
+
+.dpad .left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.dpad .down {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.dpad .right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #655b4b;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@media(max-width: 850px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .side-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .board-section {
+        padding: 13px;
+    }
+}
+
+@media(max-width: 500px) {
+    .page {
+        padding: 15px 12px 30px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .top-actions {
+        gap: 5px;
+    }
+
+    .small-btn, .back-btn {
+        padding: 9px;
+        font-size: 9px;
+    }
+
+    .heading {
+        margin: 28px 0 20px;
+    }
+
+    .heading h1 {
+        font-size: 45px;
+    }
+
+    .side-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .info-card {
+        padding: 14px;
+    }
+
+    .big-score {
+        font-size: 32px;
+    }
+
+    .controls-row button {
+        padding: 10px 12px;
+    }
+}
+
+.creator-credit{padding:10px 12px 14px;text-align:center;font-size:10px;letter-spacing:.2em;color:#aaa49a;font-weight:700;}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+        <div class="logo"><img src="elora-mark.jpg" alt="" style="width:38px;height:28px;object-fit:cover;vertical-align:middle;margin-right:8px;border-radius:5px"> ELORA <span>STUDIO</span></div>
+
+        <div class="top-actions">
+            <a href="index.html" class="back-btn" id="backBtn">← BACK TO ARCADE</a>
+            <button class="small-btn" id="languageBtn">FA</button>
+        </div>
+    </header>
+
+    <section class="heading">
+        <div class="number">CLASSIC GAME COLLECTION — 006</div>
+        <h1>SNAKE</h1>
+        <p id="subtitle">A CLASSIC NEVER DIES</p>
+    </section>
+
+    <main class="game-layout">
+
+        <section class="board-section">
+
+            <div class="board-top">
+                <span id="boardTitle">THE GAME BOARD</span>
+                <span class="status" id="status">READY TO PLAY</span>
+            </div>
+
+            <div class="canvas-wrap">
+                <canvas id="gameCanvas" width="440" height="440"></canvas>
+
+                <div class="overlay" id="overlay">
+                    <div class="decor">✦ ❧ ✦</div>
+                    <h2 id="overlayTitle">SNAKE</h2>
+                    <p id="overlayText">Ready for a classic challenge?</p>
+                    <button class="main-btn" id="overlayButton">START GAME</button>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <button class="control-btn" id="startBtn">▶ START</button>
+                <button class="control-btn" id="pauseBtn">Ⅱ PAUSE</button>
+                <button class="control-btn" id="restartBtn">↻ RESTART</button>
+                <button class="control-btn" id="touchToggle">⌖ SHOW TOUCH CONTROLS</button>
+            </div>
+
+            <div class="touch-area" id="touchArea">
+                <div class="dpad">
+                    <button class="up" data-dir="up">↑</button>
+                    <button class="left" data-dir="left">←</button>
+                    <button class="down" data-dir="down">↓</button>
+                    <button class="right" data-dir="right">→</button>
+                </div>
+            </div>
+
+        </section>
+
+        <aside class="side-panel">
+
+            <div class="info-card">
+                <div class="card-label" id="scoreLabel">CURRENT SCORE</div>
+                <div class="big-score" id="score">000</div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-label" id="statsLabel">GAME STATISTICS</div>
+                <div class="score-grid">
+                    <div class="mini-stat">
+                        <span id="bestLabel">BEST SCORE</span>
+                        <strong id="best">000</strong>
+                    </div>
+                    <div class="mini-stat">
+                        <span id="appleLabel">APPLES</span>
+                        <strong id="apples">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-label" id="guideLabel">HOW TO PLAY</div>
+                <p class="tip" id="guideText">
+                    <strong>↑ ↓ ← →</strong> Move<br>
+                    <strong>W A S D</strong> Alternative keys<br>
+                    Eat apples and grow longer.<br>
+                    Avoid hitting yourself or the walls!
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="decor">🐍 🍎</div>
+                <p class="tip" id="classicText" style="text-align:center">
+                    OLD SCHOOL GAMEPLAY.<br>
+                    CLASSIC ARCADE STYLE.
+                </p>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        ELORA STUDIO • CLASSIC COLLECTION
+    <div class="creator-credit">CREATED BY ELENA KAZEMI</div>
+    </footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const GRID = 22;
+const CELL = canvas.width / GRID;
+
+let snake = [];
+let food = {};
+let direction = "right";
+let nextDirection = "right";
+let score = 0;
+let apples = 0;
+let best = Number(localStorage.getItem("snakeBest") || 0);
+let gameLoop = null;
+let gameState = "ready";
+let savedThisGame = false;
+
+let language = localStorage.getItem("arcadeLanguage") || "en";
+
+const translations = {
+    en: {
+        back: "← BACK TO ARCADE",
+        subtitle: "A CLASSIC NEVER DIES",
+        board: "THE GAME BOARD",
+        ready: "READY TO PLAY",
+        playing: "PLAYING",
+        paused: "PAUSED",
+        over: "GAME OVER",
+        score: "CURRENT SCORE",
+        stats: "GAME STATISTICS",
+        best: "BEST SCORE",
+        apples: "APPLES",
+        guide: "<strong>↑ ↓ ← →</strong> Move<br><strong>W A S D</strong> Alternative keys<br>Eat apples and grow longer.<br>Avoid hitting yourself or the walls!",
+        classic: "OLD SCHOOL GAMEPLAY.<br>CLASSIC ARCADE STYLE.",
+        start: "▶ START",
+        pause: "Ⅱ PAUSE",
+        resume: "▶ RESUME",
+        restart: "↻ RESTART",
+        showTouch: "⌖ SHOW TOUCH CONTROLS",
+        hideTouch: "⌖ HIDE TOUCH CONTROLS",
+        startTitle: "SNAKE",
+        startText: "Ready for a classic challenge?",
+        startGame: "START GAME",
+        pausedTitle: "PAUSED",
+        pausedText: "Take your time. The snake is waiting.",
+        gameOverTitle: "GAME OVER",
+        gameOverText: "Your final score: ",
+        playAgain: "PLAY AGAIN",
+        earned: "AP earned: ",
+        scoreSaved: "Your score has been saved!",
+        help: "Use arrow keys or WASD to move."
+    },
+
+    fa: {
+        back: "← بازگشت به آرکید",
+        subtitle: "یک بازی کلاسیک هیچ‌وقت نمی‌میرد",
+        board: "صفحه بازی",
+        ready: "آماده بازی",
+        playing: "در حال بازی",
+        paused: "بازی متوقف شده",
+        over: "پایان بازی",
+        score: "امتیاز فعلی",
+        stats: "آمار بازی",
+        best: "بهترین رکورد",
+        apples: "تعداد سیب",
+        guide: "<strong>↑ ↓ ← →</strong> حرکت<br><strong>W A S D</strong> کلیدهای جایگزین<br>سیب‌ها را بخور و بزرگ‌تر شو.<br>به دیوارها و خودت برخورد نکن!",
+        classic: "گیم‌پلی قدیمی و خاطره‌انگیز.<br>سبک آرکید کلاسیک.",
+        start: "▶ شروع",
+        pause: "Ⅱ توقف",
+        resume: "▶ ادامه",
+        restart: "↻ شروع دوباره",
+        showTouch: "⌖ نمایش کنترل لمسی",
+        hideTouch: "⌖ مخفی کردن کنترل لمسی",
+        startTitle: "مار کلاسیک",
+        startText: "آماده یک چالش کلاسیک هستی؟",
+        startGame: "شروع بازی",
+        pausedTitle: "بازی متوقف شد",
+        pausedText: "هر وقت آماده بودی ادامه بده!",
+        gameOverTitle: "پایان بازی",
+        gameOverText: "امتیاز نهایی تو: ",
+        playAgain: "بازی دوباره",
+        earned: "امتیاز دریافتی: ",
+        scoreSaved: "امتیاز تو ذخیره شد!",
+        help: "با کلیدهای جهت‌دار یا WASD حرکت کن."
+    }
+};
+
+function t(key) {
+    return translations[language][key];
+}
+
+function applyLanguage() {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+
+    document.getElementById("languageBtn").textContent =
+        language === "en" ? "FA" : "EN";
+
+    document.getElementById("backBtn").textContent = t("back");
+    document.getElementById("subtitle").textContent = t("subtitle");
+    document.getElementById("boardTitle").textContent = t("board");
+    document.getElementById("scoreLabel").textContent = t("score");
+    document.getElementById("statsLabel").textContent = t("stats");
+    document.getElementById("bestLabel").textContent = t("best");
+    document.getElementById("appleLabel").textContent = t("apples");
+    document.getElementById("guideLabel").textContent =
+        language === "en" ? "HOW TO PLAY" : "راهنمای بازی";
+
+    document.getElementById("guideText").innerHTML = t("guide");
+    document.getElementById("classicText").innerHTML = t("classic");
+
+    document.getElementById("startBtn").textContent = t("start");
+    document.getElementById("pauseBtn").textContent =
+        gameState === "paused" ? t("resume") : t("pause");
+    document.getElementById("restartBtn").textContent = t("restart");
+
+    document.getElementById("touchToggle").textContent =
+        touchArea.classList.contains("visible") ? t("hideTouch") : t("showTouch");
+
+    updateStatus();
+    updateOverlayLanguage();
+}
+
+function updateOverlayLanguage() {
+    if (gameState === "ready") {
+        showOverlay(t("startTitle"), t("startText"), t("startGame"));
+    } else if (gameState === "paused") {
+        showOverlay(t("pausedTitle"), t("pausedText"), t("resume"));
+    } else if (gameState === "over") {
+        showOverlay(t("gameOverTitle"), t("gameOverText") + score, t("playAgain"));
+    }
+}
+
+function updateStatus() {
+    const labels = {
+        ready: t("ready"),
+        playing: t("playing"),
+        paused: t("paused"),
+        over: t("over")
+    };
+
+    document.getElementById("status").textContent = labels[gameState];
+}
+
+function showOverlay(title, text, button) {
+    document.getElementById("overlayTitle").textContent = title;
+    document.getElementById("overlayText").textContent = text;
+    document.getElementById("overlayButton").textContent = button;
+    document.getElementById("overlay").style.display = "flex";
+}
+
+function hideOverlay() {
+    document.getElementById("overlay").style.display = "none";
+}
+
+function updateStats() {
+    document.getElementById("score").textContent =
+        String(score).padStart(3, "0");
+
+    document.getElementById("best").textContent =
+        String(best).padStart(3, "0");
+
+    document.getElementById("apples").textContent = apples;
+}
+
+function randomFood() {
+    let position;
+
+    do {
+        position = {
+            x: Math.floor(Math.random() * GRID),
+            y: Math.floor(Math.random() * GRID)
+        };
+    } while (snake.some(part =>
+        part.x === position.x && part.y === position.y
+    ));
+
+    food = position;
+}
+
+function resetGame() {
+    clearInterval(gameLoop);
+
+    snake = [
+        {x: 7, y: 11},
+        {x: 6, y: 11},
+        {x: 5, y: 11}
+    ];
+
+    direction = "right";
+    nextDirection = "right";
+    score = 0;
+    apples = 0;
+    savedThisGame = false;
+
+    randomFood();
+    updateStats();
+    drawGame();
+
+    gameState = "ready";
+    updateStatus();
+    showOverlay(t("startTitle"), t("startText"), t("startGame"));
+
+    document.getElementById("pauseBtn").textContent = t("pause");
+}
+
+function startGame() {
+    if (gameState === "playing") return;
+
+    if (gameState === "over") {
+        resetGame();
+    }
+
+    gameState = "playing";
+    hideOverlay();
+    updateStatus();
+
+    clearInterval(gameLoop);
+    gameLoop = setInterval(moveSnake, 115);
+
+    document.getElementById("pauseBtn").textContent = t("pause");
+}
+
+function pauseGame() {
+    if (gameState === "playing") {
+        clearInterval(gameLoop);
+        gameState = "paused";
+        updateStatus();
+        showOverlay(t("pausedTitle"), t("pausedText"), t("resume"));
+        document.getElementById("pauseBtn").textContent = t("resume");
+    } else if (gameState === "paused") {
+        startGame();
+    }
+}
+
+function restartGame() {
+    resetGame();
+    startGame();
+}
+
+function setDirection(newDirection) {
+    const opposites = {
+        up: "down",
+        down: "up",
+        left: "right",
+        right: "left"
+    };
+
+    if (newDirection === opposites[direction]) return;
+
+    nextDirection = newDirection;
+
+    if (gameState === "ready") {
+        startGame();
+    }
+}
+
+function moveSnake() {
+    direction = nextDirection;
+
+    const head = {...snake[0]};
+
+    if (direction === "up") head.y--;
+    if (direction === "down") head.y++;
+    if (direction === "left") head.x--;
+    if (direction === "right") head.x++;
+
+    if (
+        head.x < 0 ||
+        head.x >= GRID ||
+        head.y < 0 ||
+        head.y >= GRID
+    ) {
+        endGame();
+        return;
+    }
+
+    const eating = head.x === food.x && head.y === food.y;
+
+    const bodyToCheck = eating ? snake : snake.slice(0, -1);
+
+    if (bodyToCheck.some(part =>
+        part.x === head.x && part.y === head.y
+    )) {
+        endGame();
+        return;
+    }
+
+    snake.unshift(head);
+
+    if (eating) {
+        score += 10;
+        apples++;
+        randomFood();
+        updateStats();
+    } else {
+        snake.pop();
+    }
+
+    drawGame();
+}
+
+function drawGame() {
+    ctx.fillStyle = "#151712";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Background grid
+    ctx.strokeStyle = "#25271f";
+    ctx.lineWidth = 0.6;
+
+    for (let i = 0; i <= GRID; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * CELL, 0);
+        ctx.lineTo(i * CELL, canvas.height);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i * CELL);
+        ctx.lineTo(canvas.width, i * CELL);
+        ctx.stroke();
+    }
+
+    // Food
+    const fx = food.x * CELL;
+    const fy = food.y * CELL;
+
+    ctx.fillStyle = "#a74b38";
+    ctx.beginPath();
+    ctx.arc(fx + CELL / 2, fy + CELL / 2, CELL * 0.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#d1a96b";
+    ctx.fillRect(fx + CELL * 0.45, fy + CELL * 0.12, CELL * 0.12, CELL * 0.18);
+
+    // Snake
+    snake.forEach((part, index) => {
+        const x = part.x * CELL;
+        const y = part.y * CELL;
+
+        ctx.fillStyle = index === 0 ? "#d4b77c" : "#8e754a";
+
+        ctx.fillRect(
+            x + 1.5,
+            y + 1.5,
+            CELL - 3,
+            CELL - 3
+        );
+
+        if (index === 0) {
+            ctx.fillStyle = "#292016";
+
+            let eye1 = {x: x + CELL * .32, y: y + CELL * .32};
+            let eye2 = {x: x + CELL * .68, y: y + CELL * .32};
+
+            if (direction === "down") {
+                eye1.y = y + CELL * .68;
+                eye2.y = y + CELL * .68;
+            }
+
+            if (direction === "left") {
+                eye1 = {x: x + CELL * .32, y: y + CELL * .32};
+                eye2 = {x: x + CELL * .32, y: y + CELL * .68};
+            }
+
+            if (direction === "right") {
+                eye1 = {x: x + CELL * .68, y: y + CELL * .32};
+                eye2 = {x: x + CELL * .68, y: y + CELL * .68};
+            }
+
+            ctx.beginPath();
+            ctx.arc(eye1.x, eye1.y, 2, 0, Math.PI * 2);
+            ctx.arc(eye2.x, eye2.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    });
+}
+
+function endGame() {
+    clearInterval(gameLoop);
+
+    gameState = "over";
+
+    if (score > best) {
+        best = score;
+        localStorage.setItem("snakeBest", best);
+    }
+
+    updateStats();
+    updateStatus();
+
+    saveResult();
+
+    const earned = apples * 5;
+
+    showOverlay(
+        t("gameOverTitle"),
+        t("gameOverText") + score + " | " + t("earned") + earned,
+        t("playAgain")
+    );
+}
+
+function saveResult() {
+    if (savedThisGame || apples === 0) return;
+
+    savedThisGame = true;
+
+    const earned = apples * 5;
+
+    let points = Number(localStorage.getItem("arcadePoints") || 0);
+    let played = Number(localStorage.getItem("arcadePlayed") || 0);
+
+    localStorage.setItem("arcadePoints", points + earned);
+    localStorage.setItem("arcadePlayed", played + 1);
+
+    let history = [];
+
+    try {
+        history = JSON.parse(localStorage.getItem("arcadeHistory") || "[]");
+        if (!Array.isArray(history)) history = [];
+    } catch (e) {
+        history = [];
+    }
+
+    history.unshift({
+        game: "Snake",
+        score: score,
+        points: earned,
+        date: new Date().toISOString()
+    });
+
+    localStorage.setItem("arcadeHistory", JSON.stringify(history.slice(0, 10)));
+}
+
+document.addEventListener("keydown", function(event) {
+    const keys = {
+        ArrowUp: "up",
+        ArrowDown: "down",
+        ArrowLeft: "left",
+        ArrowRight: "right",
+        w: "up",
+        W: "up",
+        s: "down",
+        S: "down",
+        a: "left",
+        A: "left",
+        d: "right",
+        D: "right"
+    };
+
+    if (keys[event.key]) {
+        event.preventDefault();
+        setDirection(keys[event.key]);
+    }
+
+    if (event.code === "Space") {
+        event.preventDefault();
+        pauseGame();
+    }
+});
+
+const touchArea = document.getElementById("touchArea");
+
+document.querySelectorAll(".dpad button").forEach(button => {
+    button.addEventListener("pointerdown", function(event) {
+        event.preventDefault();
+        setDirection(this.dataset.dir);
+    });
+});
+
+document.getElementById("touchToggle").addEventListener("click", function() {
+    touchArea.classList.toggle("visible");
+
+    this.textContent =
+        touchArea.classList.contains("visible")
+        ? t("hideTouch")
+        : t("showTouch");
+});
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("pauseBtn").addEventListener("click", pauseGame);
+document.getElementById("restartBtn").addEventListener("click", restartGame);
+document.getElementById("overlayButton").addEventListener("click", function() {
+    if (gameState === "paused") {
+        startGame();
+    } else {
+        if (gameState === "over") resetGame();
+        startGame();
+    }
+});
+
+document.getElementById("languageBtn").addEventListener("click", function() {
+    language = language === "en" ? "fa" : "en";
+    localStorage.setItem("arcadeLanguage", language);
+    applyLanguage();
+});
+
+best = Number(localStorage.getItem("snakeBest") || 0);
+
+resetGame();
+applyLanguage();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1535 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELORA STUDIO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black:#151513;
+    --panel:#201f1b;
+    --panel2:#292720;
+    --cream:#e9dfca;
+    --muted:#9c9587;
+    --bronze:#b18a55;
+    --bronze-light:#d0ad78;
+    --line:rgba(210,190,150,.15);
+    --red:#783d35;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--black);color:var(--cream);font-family:'DM Sans',sans-serif;min-height:100vh}
+body.fa{font-family:'Vazirmatn',sans-serif}
+button{font:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+    width:245px;background:#11110f;border-right:1px solid var(--line);
+    padding:30px 22px;display:flex;flex-direction:column;
+    position:fixed;top:0;bottom:0;left:0;z-index:10
+}
+.logo{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:1px;color:var(--cream)}
+.logo span{color:var(--bronze)}
+.logo-sub{color:var(--muted);font-size:9px;letter-spacing:4px;margin-top:5px}
+.side-label{color:#777064;font-size:10px;letter-spacing:2px;margin:48px 0 15px 10px}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav a{
+    text-decoration:none;color:#a49d90;padding:13px 14px;border-radius:7px;
+    font-size:13px;transition:.25s;display:flex;gap:12px;align-items:center
+}
+.nav a:hover,.nav a.active{background:#292720;color:var(--bronze-light)}
+.nav-icon{font-size:16px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:20px}
+.sidebar-bottom p{color:var(--muted);font-size:11px;line-height:1.8}
+
+/* MAIN */
+.main{margin-left:245px;width:calc(100% - 245px);padding:32px 4.5%;max-width:1700px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.breadcrumb{color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.lang-btn{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:5px;padding:9px 14px;font-size:11px}
+.profile{width:35px;height:35px;border-radius:50%;background:var(--bronze);color:#17140f;display:grid;place-items:center;font-weight:800}
+
+/* HERO */
+.hero{
+    background:linear-gradient(90deg,rgba(20,19,16,.98),rgba(20,19,16,.72)),
+    repeating-linear-gradient(135deg,#393127 0px,#393127 1px,#201e19 1px,#201e19 12px);
+    border:1px solid rgba(177,138,85,.28);border-radius:10px;
+    min-height:270px;padding:42px;position:relative;overflow:hidden;
+    display:flex;align-items:center
+}
+.hero::after{
+    content:"ARCADE";position:absolute;right:-15px;bottom:-48px;
+    font-family:'Playfair Display',serif;font-size:clamp(100px,17vw,220px);
+    font-weight:800;color:rgba(177,138,85,.07);pointer-events:none
+}
+.hero-content{position:relative;z-index:1;max-width:600px}
+.eyebrow{color:var(--bronze-light);letter-spacing:3px;font-size:10px;margin-bottom:17px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,64px);line-height:1.05;margin-bottom:15px}
+.hero h1 span{color:var(--bronze-light)}
+.hero p{color:#aaa394;font-size:13px;line-height:1.8;max-width:400px}
+.hero-button{
+    margin-top:25px;background:var(--bronze);color:#17140f;border:none;
+    padding:12px 22px;border-radius:4px;font-weight:800;font-size:11px;
+    letter-spacing:1px;transition:.25s
+}
+.hero-button:hover{background:var(--bronze-light);transform:translateY(-2px)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 38px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:7px}
+.stat-label{color:var(--muted);font-size:10px;letter-spacing:1px}
+.stat-value{font-family:'Playfair Display',serif;font-size:28px;color:var(--bronze-light);margin-top:8px}
+
+/* SECTION */
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+.section-head h2{font-family:'Playfair Display',serif;font-size:27px}
+.section-head p{color:var(--muted);font-size:11px;margin-top:6px}
+.section-tag{color:var(--bronze);font-size:10px;letter-spacing:2px}
+
+/* GAMES */
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:20px;align-items:start}
+.games-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:155px;gap:13px}
+.game-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:20px;position:relative;overflow:hidden;display:flex;
+    flex-direction:column;justify-content:space-between;transition:.25s;cursor:pointer
+}
+.game-card:hover{transform:translateY(-4px);border-color:var(--bronze);background:#26241f}
+.game-card.big{grid-column:span 4;grid-row:span 2;background:linear-gradient(140deg,#302820,#1d1b17 70%)}
+.game-card.medium,.game-card.small{grid-column:span 2}
+.game-number{color:var(--bronze);font-size:10px;letter-spacing:2px}
+.game-symbol{position:absolute;right:18px;top:22px;font-size:32px;opacity:.8;filter:grayscale(.3)}
+.big .game-symbol{font-size:75px;right:25px;top:35px;opacity:.35}
+.game-info{position:relative;z-index:1}
+.game-info h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:5px}
+.big .game-info h3{font-size:32px}
+.game-info p{font-size:10px;color:var(--muted)}
+.play-label{color:var(--bronze-light);font-size:10px;margin-top:13px;letter-spacing:1px}
+
+/* RIGHT PANEL */
+.right-panel{display:flex;flex-direction:column;gap:15px}
+.panel-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.panel-title{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:17px}
+.points-number{font-family:'Playfair Display',serif;font-size:43px;color:var(--bronze-light)}
+.points-caption{font-size:10px;color:var(--muted);margin-top:4px}
+.progress-track{background:#39352c;height:5px;border-radius:10px;margin-top:18px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--bronze);transition:.4s}
+.challenge{background:#29241d;border:1px solid rgba(177,138,85,.2)}
+.challenge-icon{font-size:25px;margin-bottom:12px}
+.challenge p{color:var(--muted);font-size:11px;line-height:1.8}
+.history-empty{color:var(--muted);font-size:11px;line-height:1.8}
+.history-item{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px}
+.history-item:last-child{border:none}
+.history-score{color:var(--bronze-light)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding:20px 0;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+
+/* RTL */
+body.fa .sidebar{left:auto;right:0;border-right:none;border-left:1px solid var(--line)}
+body.fa .main{margin-left:0;margin-right:245px}
+body.fa .side-label{margin-left:0;margin-right:10px}
+body.fa .game-symbol{right:auto;left:18px}
+body.fa .big .game-symbol{right:auto;left:25px}
+body.fa .hero::after{right:auto;left:-15px}
+body.fa .eyebrow{letter-spacing:0}
+
+/* MEMORY GAME SCREEN */
+#memoryScreen{
+    display:none;min-height:100vh;background:#11110f;color:#eee4d2;
+    padding:28px 20px 45px;font-family:'DM Sans',sans-serif
+}
+body.fa #memoryScreen{font-family:'Vazirmatn',sans-serif}
+#memoryScreen .memory-page{max-width:1100px;margin:auto}
+#memoryScreen .memory-topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid #39352e;padding-bottom:20px
+}
+#memoryScreen .memory-brand{font-family:'Playfair Display',serif;font-size:25px;font-weight:800;letter-spacing:1px}
+#memoryScreen .memory-brand span{color:#bd9657}
+#memoryScreen .memory-top-actions{display:flex;gap:10px}
+#memoryScreen .memory-btn{
+    background:#22211d;border:1px solid #39352e;color:#eee4d2;
+    padding:10px 15px;border-radius:8px;transition:.2s
+}
+#memoryScreen .memory-btn:hover{border-color:#bd9657;color:#e1c18b}
+#memoryScreen .memory-hero{text-align:center;padding:35px 0 25px}
+#memoryScreen .memory-eyebrow{color:#bd9657;font-size:11px;letter-spacing:4px;font-weight:800}
+#memoryScreen h1{
+    font-family:'Playfair Display',serif;font-size:clamp(35px,6vw,57px);
+    margin:10px 0;color:#eee4d2
+}
+#memoryScreen .memory-subtitle{color:#918879;font-size:14px}
+#memoryScreen .memory-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0
+}
+#memoryScreen .memory-stat{
+    background:#1b1a17;border:1px solid #39352e;border-radius:12px;
+    padding:17px;text-align:center
+}
+#memoryScreen .memory-stat small{display:block;color:#918879;font-size:10px;letter-spacing:1.5px}
+#memoryScreen .memory-stat strong{display:block;font-size:25px;color:#e1c18b;margin-top:7px}
+#memoryScreen .memory-panel{background:#1b1a17;border:1px solid #39352e;border-radius:16px;padding:24px}
+#memoryScreen .memory-controls{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:15px;margin-bottom:24px
+}
+#memoryScreen .memory-difficulty{display:flex;gap:7px;flex-wrap:wrap}
+#memoryScreen .memory-diff{
+    border:1px solid #39352e;background:#22211d;color:#918879;
+    padding:9px 14px;border-radius:7px;font-size:12px
+}
+#memoryScreen .memory-diff.active{background:#bd9657;color:#17140f;border-color:#bd9657;font-weight:800}
+#memoryScreen .memory-primary{background:#bd9657;color:#17140f;border:0;padding:11px 20px;border-radius:8px;font-weight:800}
+#memoryScreen .memory-primary:hover{background:#e1c18b}
+#memoryScreen .memory-board{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;max-width:650px;margin:auto
+}
+#memoryScreen .memory-card{
+    aspect-ratio:1.25;border:1px solid #554833;border-radius:10px;
+    background:#29251e;color:#e1c18b;font-size:clamp(25px,5vw,39px);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    overflow:hidden;transition:transform .2s,background .2s;user-select:none
+}
+#memoryScreen .memory-card::before{
+    content:"✦";position:absolute;color:#80633d;font-size:27px;opacity:.65
+}
+#memoryScreen .memory-card.open,
+#memoryScreen .memory-card.matched{background:#e9dfcc;color:#252018;border-color:#bd9657}
+#memoryScreen .memory-card.open::before,
+#memoryScreen .memory-card.matched::before{display:none}
+#memoryScreen .memory-card.matched{background:#d6d1b8;border-color:#799779}
+#memoryScreen .memory-card:disabled{cursor:default}
+#memoryScreen .memory-message{text-align:center;min-height:35px;margin:22px 0 0;color:#e1c18b;font-size:14px}
+#memoryScreen .memory-footer{text-align:center;color:#918879;font-size:11px;margin-top:22px}
+
+/* NUMBER GUESS SCREEN */
+#numberScreen{
+    display:none;min-height:100vh;
+    background:radial-gradient(ellipse at 50% 20%,#343027 0%,transparent 48%),#171714;
+    color:#eee8d9;padding:28px 16px;
+    font-family:'DM Sans',sans-serif
+}
+body.fa #numberScreen{font-family:'Vazirmatn',sans-serif}
+#numberScreen .number-page{width:100%;max-width:1050px;margin:auto}
+#numberScreen .number-topbar{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:30px
+}
+#numberScreen .number-brand{
+    font-family:'Playfair Display',serif;font-size:23px;font-weight:800;letter-spacing:2px
+}
+#numberScreen .number-brand span{color:#c6a66b}
+#numberScreen .number-top-actions{display:flex;gap:10px}
+#numberScreen .number-top-btn{
+    text-decoration:none;color:#9c978a;border:1px solid rgba(198,166,107,.22);
+    background:transparent;padding:10px 17px;border-radius:8px;font-size:12px;transition:.2s
+}
+#numberScreen .number-top-btn:hover{color:#e2c58d;border-color:#c6a66b}
+#numberScreen .number-layout{display:grid;grid-template-columns:1fr 290px;gap:20px}
+#numberScreen .number-main-card{
+    background:linear-gradient(145deg,#292923,#1f1f1b);
+    border:1px solid rgba(198,166,107,.22);border-radius:18px;
+    padding:38px;position:relative;overflow:hidden;min-height:580px
+}
+#numberScreen .number-main-card::before{
+    content:"";position:absolute;width:280px;height:280px;
+    border:1px solid rgba(198,166,107,.08);border-radius:50%;
+    top:-160px;right:-100px
+}
+#numberScreen .number-eyebrow{
+    color:#c6a66b;font-size:10px;letter-spacing:4px;font-weight:800;margin-bottom:13px
+}
+#numberScreen .number-main-card h1{
+    font-family:'Playfair Display',serif;font-size:clamp(35px,6vw,56px);
+    line-height:1.1;color:#eee8d9;margin:0
+}
+body.fa #numberScreen .number-main-card h1{font-family:'Vazirmatn',sans-serif}
+#numberScreen .number-subtitle{color:#9c978a;font-size:13px;margin-top:12px}
+#numberScreen .number-display{
+    width:145px;height:145px;border:1px solid rgba(198,166,107,.45);
+    background:#191915;border-radius:50%;margin:35px auto 28px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 45px rgba(198,166,107,.07),inset 0 0 30px rgba(198,166,107,.04);
+    position:relative
+}
+#numberScreen .number-display::before{
+    content:"";position:absolute;inset:9px;border:1px dashed rgba(198,166,107,.24);border-radius:50%
+}
+#numberScreen .number-display span{
+    font-family:'Playfair Display',serif;font-size:48px;font-weight:800;color:#e2c58d
+}
+#numberScreen .number-display.reveal span{color:#b7c58e}
+#numberScreen .number-range{
+    text-align:center;color:#9c978a;font-size:11px;letter-spacing:2px;margin-bottom:23px
+}
+#numberScreen .number-input-area{display:flex;gap:10px;max-width:390px;margin:0 auto}
+#numberScreen input{
+    min-width:0;flex:1;background:#171714;border:1px solid rgba(198,166,107,.22);
+    outline:none;color:#eee8d9;border-radius:9px;padding:15px;
+    font-family:inherit;font-size:17px;text-align:center;transition:.2s
+}
+#numberScreen input:focus{border-color:#c6a66b;box-shadow:0 0 0 3px rgba(198,166,107,.08)}
+#numberScreen .number-guess-btn{
+    background:#c6a66b;color:#1b1a16;padding:0 24px;border-radius:9px;
+    font-size:12px;font-weight:800;border:0;transition:.2s
+}
+#numberScreen .number-guess-btn:hover{background:#e2c58d;transform:translateY(-2px)}
+#numberScreen .number-guess-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+#numberScreen .number-message{
+    min-height:48px;text-align:center;margin-top:22px;
+    color:#e2c58d;font-size:13px;font-weight:600
+}
+#numberScreen .number-message.success{color:#b7c58e}
+#numberScreen .number-message.error{color:#d78c75}
+#numberScreen .number-new-btn{
+    display:block;margin:5px auto 0;background:transparent;
+    border:1px solid rgba(198,166,107,.22);color:#eee8d9;
+    padding:11px 22px;border-radius:8px;font-size:11px;transition:.2s
+}
+#numberScreen .number-new-btn:hover{border-color:#c6a66b;color:#e2c58d}
+#numberScreen .number-side{display:flex;flex-direction:column;gap:15px}
+#numberScreen .number-side-card{
+    background:#22221e;border:1px solid rgba(198,166,107,.22);
+    border-radius:14px;padding:22px
+}
+#numberScreen .number-side-title{
+    font-family:'Playfair Display',serif;font-size:17px;
+    margin-bottom:20px;color:#e2c58d
+}
+#numberScreen .number-stat{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)
+}
+#numberScreen .number-stat:last-child{border-bottom:none}
+#numberScreen .number-stat-label{color:#9c978a;font-size:11px}
+#numberScreen .number-stat-value{color:#eee8d9;font-size:19px;font-weight:800}
+#numberScreen .number-rules{color:#9c978a;font-size:11px;line-height:2.2}
+#numberScreen .number-rules strong{color:#e2c58d}
+#numberScreen .number-footer{
+    text-align:center;margin-top:25px;color:#777267;font-size:9px;letter-spacing:3px
+}
+
+/* WORD GUESS SCREEN */
+#wordScreen{
+    display:none;min-height:100vh;width:100%;
+    background:radial-gradient(ellipse at 50% 0%,rgba(198,166,107,.09),transparent 55%),#171714;
+    color:#eee8d9;font-family:'Vazirmatn',sans-serif;padding:30px 18px
+}
+#wordScreen .word-page{width:100%;max-width:1000px;margin:auto}
+#wordScreen .word-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+#wordScreen .word-brand{font-family:'DM Sans',sans-serif;font-size:19px;font-weight:800;letter-spacing:3px;direction:ltr}
+#wordScreen .word-brand span{color:#c6a66b}
+#wordScreen .word-small-btn{
+    border:1px solid rgba(198,166,107,.22);background:#22221e;color:#eee8d9;
+    padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:700;font-family:inherit
+}
+#wordScreen .word-small-btn:hover{border-color:#c6a66b;color:#e2c58d}
+#wordScreen .word-layout{display:grid;grid-template-columns:1.55fr .8fr;gap:18px}
+#wordScreen .word-main-card,
+#wordScreen .word-side-card{
+    background:linear-gradient(145deg,#25251f,#1e1e1a);
+    border:1px solid rgba(198,166,107,.22);border-radius:18px
+}
+#wordScreen .word-main-card{padding:38px;min-height:570px}
+#wordScreen .word-eyebrow{color:#c6a66b;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+#wordScreen .word-main-card h1{font-family:'Vazirmatn',sans-serif;font-size:43px;line-height:1.4;margin:0;color:#eee8d9;font-weight:800}
+#wordScreen .word-subtitle{color:#9c978a;font-size:14px;margin:8px 0 25px}
+#wordScreen .word-category{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(198,166,107,.22);background:rgba(198,166,107,.07);
+    color:#e2c58d;padding:9px 13px;border-radius:30px;
+    font-size:12px;font-weight:700;margin-bottom:22px
+}
+#wordScreen .word-display{display:flex;justify-content:center;gap:9px;margin:8px 0 22px;flex-wrap:wrap;direction:rtl}
+#wordScreen .word-letter-slot{
+    width:45px;height:56px;border-bottom:2px solid #c6a66b;
+    display:flex;align-items:center;justify-content:center;
+    font-size:27px;font-weight:800;color:#eee8d9
+}
+#wordScreen .word-letter-slot.revealed{color:#e2c58d}
+#wordScreen .word-hint{text-align:center;color:#9c978a;font-size:13px;min-height:24px;margin-bottom:25px}
+#wordScreen .word-keyboard{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:440px;margin:0 auto 22px}
+#wordScreen .word-key{
+    height:43px;border:1px solid rgba(198,166,107,.22);border-radius:8px;
+    background:#302f28;color:#eee8d9;font-family:inherit;
+    font-size:16px;font-weight:800;cursor:pointer;transition:.15s
+}
+#wordScreen .word-key:hover:not(:disabled){background:#c6a66b;color:#171714}
+#wordScreen .word-key:disabled{opacity:.28;cursor:default}
+#wordScreen .word-key.correct{background:rgba(130,155,117,.25);border-color:#829b75;color:#b9d1ac;opacity:1}
+#wordScreen .word-key.wrong{background:rgba(164,95,82,.2);border-color:#a45f52;color:#d99a8f;opacity:1}
+#wordScreen .word-message{min-height:28px;text-align:center;color:#9c978a;font-size:13px;font-weight:600}
+#wordScreen .word-new-btn{
+    display:block;margin:18px auto 0;padding:12px 22px;background:#c6a66b;
+    color:#171714;border:0;border-radius:9px;font-family:inherit;font-weight:800;cursor:pointer
+}
+#wordScreen .word-new-btn:hover{background:#e2c58d}
+#wordScreen .word-side{display:flex;flex-direction:column;gap:16px}
+#wordScreen .word-side-card{padding:23px}
+#wordScreen .word-side-title{font-size:19px;color:#e2c58d;margin-bottom:20px;font-weight:800}
+#wordScreen .word-stat{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 0;border-bottom:1px solid rgba(198,166,107,.22)
+}
+#wordScreen .word-stat:last-child{border:0;padding-bottom:0}
+#wordScreen .word-stat-label{font-size:12px;color:#9c978a}
+#wordScreen .word-stat-value{font-size:19px;font-weight:800;color:#e2c58d}
+#wordScreen .word-rules{font-size:12px;line-height:2.2;color:#9c978a}
+#wordScreen .word-rules strong{color:#c6a66b}
+#wordScreen .word-footer{text-align:center;color:#6f6a5e;font-size:10px;letter-spacing:3px;margin-top:25px;font-family:'DM Sans',sans-serif}
+
+@media(max-width:1050px){
+    .content-grid{grid-template-columns:1fr}
+    .right-panel{display:grid;grid-template-columns:repeat(2,1fr)}
+    .games-grid{grid-auto-rows:145px}
+}
+@media(max-width:760px){
+    #numberScreen .number-layout{grid-template-columns:1fr}
+    #numberScreen .number-main-card{padding:28px 18px;min-height:auto}
+    #numberScreen .number-side{display:grid;grid-template-columns:1fr 1fr}
+    #numberScreen .number-side-card{padding:17px}
+    #wordScreen .word-layout{grid-template-columns:1fr}
+    #wordScreen .word-main-card{padding:25px 17px;min-height:auto}
+    #wordScreen .word-side{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+    .sidebar{width:65px;padding:20px 9px;align-items:center}
+    .logo{font-size:0}
+    .logo::before{content:"M";font-size:25px;color:var(--bronze)}
+    .logo-sub,.side-label,.nav a span:last-child,.sidebar-bottom{display:none}
+    .nav{margin-top:35px}
+    .nav a{padding:12px;font-size:17px}
+    .main{margin-left:65px;width:calc(100% - 65px);padding:20px 13px}
+    body.fa .main{margin-right:65px;margin-left:0}
+    .hero{padding:27px 22px;min-height:245px}
+    .hero h1{font-size:39px}
+    .stats{gap:7px}
+    .stat{padding:12px}
+    .stat-value{font-size:21px}
+    .games-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:145px}
+    .game-card.big{grid-column:span 2;grid-row:span 1}
+    .game-card.medium,.game-card.small{grid-column:span 1}
+    .big .game-info h3{font-size:23px}
+    .big .game-symbol{font-size:50px}
+    .right-panel{grid-template-columns:1fr}
+    .section-head h2{font-size:22px}
+    .footer{flex-direction:column;gap:8px}
+    #memoryScreen{padding:16px 12px}
+    #memoryScreen .memory-stats{grid-template-columns:repeat(2,1fr)}
+    #memoryScreen .memory-panel{padding:15px}
+    #memoryScreen .memory-board{gap:7px}
+    #memoryScreen .memory-card{border-radius:7px}
+    #memoryScreen .memory-controls{justify-content:center}
+}
+@media(max-width:450px){
+    #wordScreen .word-side{grid-template-columns:1fr}
+    #wordScreen .word-keyboard{gap:5px}
+    #wordScreen .word-key{height:39px}
+    #wordScreen .word-letter-slot{width:35px;height:48px}
+}
+@media(max-width:420px){
+    #numberScreen .number-side{grid-template-columns:1fr}
+    #numberScreen .number-input-area{gap:7px}
+    #numberScreen .number-guess-btn{padding:0 16px}
+}
+
+/* ELORA STUDIO brand layer */
+.elora-home-brand{width:min(100%,190px);margin:0 auto 10px;}
+.elora-home-brand img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));}
+.logo-sub{letter-spacing:.16em!important;font-size:9px!important;text-align:center;}
+.creator-credit{padding:9px 12px 16px;text-align:center;font-size:10px;letter-spacing:.2em;color:#aaa49a;font-weight:700;}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE -->
+<div class="layout" id="homeScreen">
+
+<aside class="sidebar">
+    <div>
+        <div class="elora-home-brand"><img src="elora-logo.png" alt="ELORA STUDIO — Created by Elena Kazemi"></div>
+        <div class="logo-sub">INDEPENDENT DIGITAL STUDIO</div>
+    </div>
+
+    <div class="side-label" data-en="MENU" data-fa="منو">MENU</div>
+
+    <nav class="nav">
+        <a href="#" class="active"><span class="nav-icon">⌂</span><span data-en="Home" data-fa="خانه">Home</span></a>
+        <a href="#games"><span class="nav-icon">▦</span><span data-en="All Games" data-fa="همه بازی‌ها">All Games</span></a>
+        <a href="#history"><span class="nav-icon">◷</span><span data-en="Recent Games" data-fa="بازی‌های اخیر">Recent Games</span></a>
+        <a href="#points"><span class="nav-icon">♜</span><span data-en="My Points" data-fa="امتیازهای من">My Points</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p data-en="A little nostalgia.<br>A lot of fun." data-fa="کمی نوستالژی.<br>کلی سرگرمی.">A little nostalgia.<br>A lot of fun.</p>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="breadcrumb" data-en="THE CLASSIC GAME ROOM / HOME" data-fa="اتاق بازی کلاسیک / خانه">THE CLASSIC GAME ROOM / HOME</div>
+        <div class="top-actions">
+            <button class="lang-btn" onclick="toggleLanguage()" id="languageButton">FA / EN</button>
+            <div class="profile">M</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow" data-en="WELCOME TO YOUR GAME ROOM" data-fa="به اتاق بازی خودت خوش اومدی">WELCOME TO YOUR GAME ROOM</div>
+            <h1>PLAY<br><span>YOUR WAY.</span></h1>
+            <p data-en="Classic games. New memories. Your own little arcade." data-fa="بازی‌های کلاسیک، خاطرات جدید و آرکید اختصاصی خودت.">Classic games. New memories. Your own little arcade.</p>
+            <button class="hero-button" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})" data-en="EXPLORE GAMES →" data-fa="دیدن بازی‌ها ←">EXPLORE GAMES →</button>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-label" data-en="TOTAL POINTS" data-fa="مجموع امتیازها">TOTAL POINTS</div>
+            <div class="stat-value" id="topPoints">000</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label" data-en="GAMES PLAYED" data-fa="بازی‌های انجام‌شده">GAMES PLAYED</div>
+            <div class="stat-value" id="topPlayed">00</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label" data-en="YOUR STATUS" data-fa="وضعیت شما">YOUR STATUS</div>
+            <div class="stat-value" style="font-size:21px" data-en="PLAYER" data-fa="بازیکن">PLAYER</div>
+        </div>
+    </section>
+
+    <section id="games">
+        <div class="section-head">
+            <div>
+                <h2 data-en="The Game Collection" data-fa="مجموعه بازی‌ها">The Game Collection</h2>
+                <p data-en="Choose your next challenge." data-fa="چالش بعدی خودت رو انتخاب کن.">Choose your next challenge.</p>
+            </div>
+            <div class="section-tag">VOL. 01</div>
+        </div>
+
+        <div class="content-grid">
+            <div class="games-grid">
+
+                <div class="game-card big" onclick="openGame('Number Guess')">
+                    <div class="game-number">01 / FEATURED</div>
+                    <div class="game-symbol">♛</div>
+                    <div class="game-info">
+                        <h3 data-en="Number Guess" data-fa="حدس عدد">Number Guess</h3>
+                        <p data-en="Trust your instinct. Find the hidden number." data-fa="به حدست اعتماد کن و عدد مخفی رو پیدا کن.">Trust your instinct. Find the hidden number.</p>
+                        <div class="play-label" data-en="PLAY GAME ↗" data-fa="شروع بازی ↗">PLAY GAME ↗</div>
+                    </div>
+                </div>
+
+                <div class="game-card medium" onclick="openGame('Memory Match')">
+                    <div class="game-number">02</div>
+                    <div class="game-symbol">▧</div>
+                    <div class="game-info">
+                        <h3 data-en="Memory Match" data-fa="بازی حافظه">Memory Match</h3>
+                        <p data-en="Test your memory." data-fa="حافظه‌ات رو امتحان کن.">Test your memory.</p>
+                        <div class="play-label">PLAY ↗</div>
+                    </div>
+                </div>
+
+                <div class="game-card small" onclick="openGame('Tic Tac Toe')">
+                    <div class="game-number">03</div>
+                    <div class="game-symbol">×</div>
+                    <div class="game-info">
+                        <h3>Tic Tac Toe</h3>
+                        <p data-en="A classic duel." data-fa="یک رقابت کلاسیک.">A classic duel.</p>
+                        <div class="play-label">PLAY ↗</div>
+                    </div>
+                </div>
+
+                <div class="game-card small" onclick="openGame('Word Guess')">
+                    <div class="game-number">04</div>
+                    <div class="game-symbol">Aa</div>
+                    <div class="game-info">
+                        <h3 data-en="Word Guess" data-fa="حدس کلمه">Word Guess</h3>
+                        <p data-en="Find the secret word." data-fa="کلمه مخفی رو پیدا کن.">Find the secret word.</p>
+                        <div class="play-label">PLAY ↗</div>
+                    </div>
+                </div>
+
+                <div class="game-card medium" onclick="openGame('Reaction Test')">
+                    <div class="game-number">05</div>
+                    <div class="game-symbol">◷</div>
+                    <div class="game-info">
+                        <h3 data-en="Reaction Test" data-fa="تست سرعت عمل">Reaction Test</h3>
+                        <p data-en="How fast are you?" data-fa="چقدر سریع هستی؟">How fast are you?</p>
+                        <div class="play-label">PLAY ↗</div>
+                    </div>
+                </div>
+
+                <div class="game-card big" onclick="window.location.href='snake.html'">
+                    <div class="game-number">06 / CLASSIC</div>
+                    <div class="game-symbol">〰</div>
+                    <div class="game-info">
+                        <h3>Snake</h3>
+                        <p data-en="The legendary arcade classic." data-fa="یک بازی افسانه‌ای و کلاسیک.">The legendary arcade classic.</p>
+                        <div class="play-label" data-en="PLAY GAME ↗" data-fa="شروع بازی ↗">PLAY GAME ↗</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <aside class="right-panel">
+                <div class="panel-box" id="points">
+                    <div class="panel-title" data-en="Your Collection" data-fa="امتیازهای تو">Your Collection</div>
+                    <div class="points-number" id="pointsNumber">000</div>
+                    <div class="points-caption">ARCADE POINTS</div>
+                    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                </div>
+
+                <div class="panel-box challenge">
+                    <div class="challenge-icon">♜</div>
+                    <div class="panel-title" data-en="Daily Challenge" data-fa="چالش روزانه">Daily Challenge</div>
+                    <p data-en="Play any game today and start building your arcade record." data-fa="امروز یکی از بازی‌ها رو انجام بده و رکورد آرکیدت رو بساز.">Play any game today and start building your arcade record.</p>
+                </div>
+
+                <div class="panel-box" id="history">
+                    <div class="panel-title" data-en="Recent Activity" data-fa="فعالیت‌های اخیر">Recent Activity</div>
+                    <div id="historyList" class="history-empty" data-en="Your game history will appear here." data-fa="تاریخچه بازی‌هات اینجا نمایش داده می‌شه.">Your game history will appear here.</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>ELORA STUDIO © 2026</span>
+        <span data-en="MADE FOR THE LOVE OF GAMES." data-fa="ساخته‌شده برای عشق به بازی.">MADE FOR THE LOVE OF GAMES.</span>
+    <div class="creator-credit">CREATED BY ELENA KAZEMI</div></footer>
+
+</main>
+</div>
+
+<!-- MEMORY MATCH SCREEN -->
+<section id="memoryScreen">
+<div class="memory-page">
+
+<header class="memory-topbar">
+    <div class="memory-brand">ELORA <span>STUDIO</span></div>
+    <div class="memory-top-actions">
+        <button class="memory-btn" onclick="toggleLanguage()" id="memoryLangBtn">فارسی</button>
+        <button class="memory-btn" onclick="closeMemory()" id="memoryBackBtn">← Back</button>
+    </div>
+</header>
+
+<section class="memory-hero">
+    <div class="memory-eyebrow">THE CLASSIC MEMORY CHALLENGE</div>
+    <h1 id="memoryTitle">Memory Match</h1>
+    <div class="memory-subtitle" id="memorySubtitle">Find every matching pair. Test your memory.</div>
+</section>
+
+<section class="memory-stats">
+    <div class="memory-stat"><small id="memoryMovesLabel">MOVES</small><strong id="memoryMoves">0</strong></div>
+    <div class="memory-stat"><small id="memoryTimeLabel">TIME</small><strong id="memoryTime">00:00</strong></div>
+    <div class="memory-stat"><small id="memoryPairsLabel">PAIRS</small><strong id="memoryPairs">0/8</strong></div>
+    <div class="memory-stat"><small>ARCADE POINTS</small><strong id="memoryPoints">0</strong></div>
+</section>
+
+<main class="memory-panel">
+    <div class="memory-controls">
+        <div class="memory-difficulty">
+            <button class="memory-diff active" onclick="setMemoryDifficulty('easy',this)" id="memoryEasyBtn">Easy</button>
+            <button class="memory-diff" onclick="setMemoryDifficulty('medium',this)" id="memoryMediumBtn">Medium</button>
+            <button class="memory-diff" onclick="setMemoryDifficulty('hard',this)" id="memoryHardBtn">Hard</button>
+        </div>
+        <button class="memory-primary" onclick="startMemoryGame()" id="memoryRestartBtn">↻ New Game</button>
+    </div>
+
+    <div class="memory-board" id="memoryBoard"></div>
+    <div class="memory-message" id="memoryMessage">Choose a card to begin!</div>
+</main>
+
+<div class="memory-footer" id="memoryFooter">ELORA STUDIO · MEMORY SERIES · EST. 2026</div>
+</div>
+</section>
+
+<!-- NUMBER GUESS SCREEN -->
+<section id="numberScreen">
+<div class="number-page">
+
+<header class="number-topbar">
+    <div class="number-brand">ELORA <span>STUDIO</span></div>
+    <div class="number-top-actions">
+        <button class="number-top-btn" onclick="toggleLanguage()" id="numberLangBtn">فارسی</button>
+        <button class="number-top-btn" onclick="closeNumberGame()" id="numberBackBtn">← BACK</button>
+    </div>
+</header>
+
+<div class="number-layout">
+
+<main class="number-main-card">
+    <div class="number-eyebrow" id="numberEyebrow">THE NUMBER CHALLENGE</div>
+
+    <h1 id="numberTitle">Number<br>Guess.</h1>
+
+    <p class="number-subtitle" id="numberSubtitle">
+        A secret number is waiting. Can you find it?
+    </p>
+
+    <div class="number-display" id="numberDisplay">
+        <span id="numberText">?</span>
+    </div>
+
+    <div class="number-range" id="numberRange">
+        CHOOSE A NUMBER BETWEEN 1 — 100
+    </div>
+
+    <div class="number-input-area">
+        <input type="number" id="numberGuessInput" min="1" max="100" placeholder="Your guess..." autocomplete="off">
+        <button class="number-guess-btn" id="numberGuessBtn" onclick="makeNumberGuess()">GUESS</button>
+    </div>
+
+    <div class="number-message" id="numberMessage">
+        Make your first guess to begin.
+    </div>
+
+    <button class="number-new-btn" id="numberNewBtn" onclick="startNumberGame()">
+        ↻ NEW GAME
+    </button>
+</main>
+
+<aside class="number-side">
+
+    <div class="number-side-card">
+        <div class="number-side-title" id="numberStatsTitle">Your Stats</div>
+
+        <div class="number-stat">
+            <span class="number-stat-label" id="numberAttemptsLabel">Attempts</span>
+            <span class="number-stat-value" id="numberAttempts">0</span>
+        </div>
+
+        <div class="number-stat">
+            <span class="number-stat-label" id="numberPointsLabel">Earned AP</span>
+            <span class="number-stat-value" id="numberPoints">0</span>
+        </div>
+
+        <div class="number-stat">
+            <span class="number-stat-label" id="numberBestLabel">Best Attempts</span>
+            <span class="number-stat-value" id="numberBest">—</span>
+        </div>
+    </div>
+
+    <div class="number-side-card">
+        <div class="number-side-title" id="numberRulesTitle">How to Play</div>
+
+        <div class="number-rules" id="numberRules">
+            <strong>01.</strong> Pick a number from 1 to 100.<br>
+            <strong>02.</strong> Get higher or lower hints.<br>
+            <strong>03.</strong> Find the secret number.<br>
+            <strong>04.</strong> Fewer guesses = more points.
+        </div>
+    </div>
+
+</aside>
+</div>
+
+<footer class="number-footer">ELORA STUDIO · EST. 2026<div class="creator-credit">CREATED BY ELENA KAZEMI</div></footer>
+</div>
+</section>
+
+<!-- WORD GUESS SCREEN -->
+<section id="wordScreen">
+<div class="word-page">
+
+<header class="word-topbar">
+    <div class="word-brand">ELORA <span>STUDIO</span></div>
+    <button class="word-small-btn" onclick="closeWordGame()">← بازگشت</button>
+</header>
+
+<div class="word-layout">
+    <main class="word-main-card">
+        <div class="word-eyebrow">چالش کلمه</div>
+        <h1>کلمه رو<br>حدس بزن.</h1>
+        <p class="word-subtitle">حروف رو یکی‌یکی انتخاب کن و کلمه مخفی رو پیدا کن.</p>
+
+        <div class="word-category" id="wordCategory">✦ دسته‌بندی: حیوانات</div>
+        <div class="word-display" id="wordDisplay"></div>
+        <div class="word-hint" id="wordHint"></div>
+        <div class="word-keyboard" id="wordKeyboard"></div>
+        <div class="word-message" id="wordMessage">برای شروع یک حرف انتخاب کن!</div>
+        <button class="word-new-btn" onclick="newWordGame()">↻ کلمه جدید</button>
+    </main>
+
+    <aside class="word-side">
+        <div class="word-side-card">
+            <div class="word-side-title">آمار تو</div>
+            <div class="word-stat"><span class="word-stat-label">اشتباه‌ها</span><span class="word-stat-value" id="wordMistakes">۰ / ۶</span></div>
+            <div class="word-stat"><span class="word-stat-label">امتیاز کسب‌شده</span><span class="word-stat-value" id="wordPoints">۰</span></div>
+            <div class="word-stat"><span class="word-stat-label">کلمه‌های پیدا شده</span><span class="word-stat-value" id="wordWins">۰</span></div>
+        </div>
+
+        <div class="word-side-card">
+            <div class="word-side-title">روش بازی</div>
+            <div class="word-rules">
+                <strong>۰۱.</strong> یک کلمه مخفی منتظرته.<br>
+                <strong>۰۲.</strong> حروف رو از صفحه انتخاب کن.<br>
+                <strong>۰۳.</strong> تا ۶ اشتباه فرصت داری.<br>
+                <strong>۰۴.</strong> کلمه رو پیدا کن و امتیاز بگیر!
+            </div>
+        </div>
+    </aside>
+</div>
+
+<footer class="word-footer">ELORA STUDIO · EST. 2026<div class="creator-credit">CREATED BY ELENA KAZEMI</div></footer>
+</div>
+</section>
+
+<script>
+let language=localStorage.getItem("arcadeLanguage")||"en";
+
+let points=Number(localStorage.getItem("arcadePoints"))||0;
+let played=Number(localStorage.getItem("arcadePlayed"))||0;
+let history=JSON.parse(localStorage.getItem("arcadeHistory")||"[]");
+
+function applyLanguage(){
+    document.body.classList.toggle("fa",language==="fa");
+    document.documentElement.lang=language;
+    document.documentElement.dir=language==="fa"?"rtl":"ltr";
+
+    document.querySelectorAll("[data-en]").forEach(element=>{
+        element.innerHTML=element.dataset[language];
+    });
+
+    document.getElementById("languageButton").textContent=
+        language==="en"?"FA / EN":"EN / FA";
+
+    updateMemoryLanguage();
+    updateNumberLanguage();
+}
+
+function toggleLanguage(){
+    language=language==="en"?"fa":"en";
+    localStorage.setItem("arcadeLanguage",language);
+    applyLanguage();
+}
+
+function updateStats(){
+    points=Number(localStorage.getItem("arcadePoints"))||0;
+    played=Number(localStorage.getItem("arcadePlayed"))||0;
+    history=JSON.parse(localStorage.getItem("arcadeHistory")||"[]");
+
+    document.getElementById("topPoints").textContent=String(points).padStart(3,"0");
+    document.getElementById("pointsNumber").textContent=String(points).padStart(3,"0");
+    document.getElementById("topPlayed").textContent=String(played).padStart(2,"0");
+    document.getElementById("progressFill").style.width=(points%100)+"%";
+
+    const list=document.getElementById("historyList");
+    list.innerHTML="";
+
+    if(history.length===0){
+        list.className="history-empty";
+        list.textContent=language==="fa"
+            ?"تاریخچه بازی‌هات اینجا نمایش داده می‌شه."
+            :"Your game history will appear here.";
+        return;
+    }
+
+    list.className="";
+
+    history.slice(0,5).forEach(item=>{
+        const row=document.createElement("div");
+        row.className="history-item";
+
+        const name=document.createElement("span");
+        name.textContent=item.game;
+
+        const score=document.createElement("span");
+        score.className="history-score";
+        score.textContent="+"+(item.points??item.score??0)+" AP";
+
+        row.append(name,score);
+        list.appendChild(row);
+    });
+}
+
+/* GAME CONNECTIONS */
+function openGame(game){
+    if(game==="Memory Match"){
+        document.getElementById("homeScreen").style.display="none";
+        document.getElementById("numberScreen").style.display="none";
+        document.getElementById("wordScreen").style.display="none";
+        document.getElementById("memoryScreen").style.display="block";
+        window.scrollTo(0,0);
+        updateMemoryLanguage();
+        startMemoryGame();
+        return;
+    }
+
+    if(game==="Number Guess"){
+        document.getElementById("homeScreen").style.display="none";
+        document.getElementById("memoryScreen").style.display="none";
+        document.getElementById("wordScreen").style.display="none";
+        document.getElementById("numberScreen").style.display="block";
+        window.scrollTo(0,0);
+        updateNumberLanguage();
+        startNumberGame();
+        return;
+    }
+
+    if(game==="Word Guess"){
+        document.getElementById("homeScreen").style.display="none";
+        document.getElementById("memoryScreen").style.display="none";
+        document.getElementById("numberScreen").style.display="none";
+        document.getElementById("wordScreen").style.display="block";
+        window.scrollTo(0,0);
+        newWordGame();
+        return;
+    }
+
+    if(game==="Tic Tac Toe"){
+        window.location.href="tictactoe.html";
+        return;
+    }
+
+    if(game==="Reaction Test"){
+        window.location.href="reaction.html";
+        return;
+    }
+
+    alert(language==="fa"
+        ?"بازی "+game+" به‌زودی اضافه می‌شه!"
+        :game+" is coming soon!");
+}
+
+function closeMemory(){
+    document.getElementById("memoryScreen").style.display="none";
+    document.getElementById("homeScreen").style.display="flex";
+    updateStats();
+    window.scrollTo(0,0);
+}
+
+function closeNumberGame(){
+    document.getElementById("numberScreen").style.display="none";
+    document.getElementById("homeScreen").style.display="flex";
+    updateStats();
+    window.scrollTo(0,0);
+}
+
+function closeWordGame(){
+    document.getElementById("wordScreen").style.display="none";
+    document.getElementById("homeScreen").style.display="flex";
+    updateStats();
+    window.scrollTo(0,0);
+}
+
+/* MEMORY MATCH GAME */
+let memoryDifficulty="easy";
+let memorySymbols=['♛','⚔','♜','♦','♞','♟','♕','♣','★','☀','☾','✿'];
+let memoryDeck=[];
+let memoryFirst=null;
+let memorySecond=null;
+let memoryLock=false;
+let memoryMoves=0;
+let memoryMatched=0;
+let memorySeconds=0;
+let memoryTimer=null;
+let memoryStarted=false;
+let memoryPreviewing=false;
+let memoryPreviewTimeout=null;
+
+const memory$=id=>document.getElementById(id);
+
+function updateMemoryLanguage(){
+    const fa=language==="fa";
+
+    memory$("memoryLangBtn").textContent=fa?"English":"فارسی";
+    memory$("memoryBackBtn").textContent=fa?"→ بازگشت":"← Back";
+    memory$("memoryTitle").textContent=fa?"بازی حافظه":"Memory Match";
+    memory$("memorySubtitle").textContent=fa
+        ?"جفت کارت‌های مشابه را پیدا کن و حافظه‌ات را بسنج."
+        :"Find every matching pair. Test your memory.";
+
+    memory$("memoryMovesLabel").textContent=fa?"حرکت‌ها":"MOVES";
+    memory$("memoryTimeLabel").textContent=fa?"زمان":"TIME";
+    memory$("memoryPairsLabel").textContent=fa?"جفت‌ها":"PAIRS";
+
+    memory$("memoryEasyBtn").textContent=fa?"آسان":"Easy";
+    memory$("memoryMediumBtn").textContent=fa?"متوسط":"Medium";
+    memory$("memoryHardBtn").textContent=fa?"سخت":"Hard";
+    memory$("memoryRestartBtn").textContent=fa?"↻ بازی جدید":"↻ New Game";
+    memory$("memoryFooter").textContent=fa
+        ?"مینی آرکید · مجموعه بازی حافظه · ۲۰۲۶"
+        :"ELORA STUDIO · MEMORY SERIES · EST. 2026";
+
+    updateMemoryMessage();
+}
+
+function setMemoryDifficulty(level,button){
+    memoryDifficulty=level;
+    document.querySelectorAll(".memory-diff").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    startMemoryGame();
+}
+
+function memoryPairCount(){
+    return memoryDifficulty==="easy"?8:memoryDifficulty==="medium"?10:12;
+}
+
+function startMemoryGame(){
+    clearInterval(memoryTimer);
+    clearTimeout(memoryPreviewTimeout);
+
+    memoryMoves=0;
+    memoryMatched=0;
+    memorySeconds=0;
+    memoryFirst=null;
+    memorySecond=null;
+    memoryLock=true;
+    memoryStarted=false;
+    memoryPreviewing=true;
+
+    memory$("memoryMoves").textContent="0";
+    memory$("memoryTime").textContent="00:00";
+    memory$("memoryPairs").textContent="0/"+memoryPairCount();
+    memory$("memoryPoints").textContent="0";
+
+    const count=memoryPairCount();
+
+    memoryDeck=[
+        ...memorySymbols.slice(0,count),
+        ...memorySymbols.slice(0,count)
+    ];
+
+    memoryDeck.sort(()=>Math.random()-.5);
+
+    memory$("memoryBoard").style.gridTemplateColumns=
+        memoryDifficulty==="hard"
+        ?"repeat(6,minmax(0,1fr))"
+        :"repeat(4,minmax(0,1fr))";
+
+    memory$("memoryBoard").innerHTML="";
+
+    memoryDeck.forEach((symbol,index)=>{
+        const card=document.createElement("button");
+        card.className="memory-card open";
+        card.type="button";
+        card.textContent=symbol;
+        card.setAttribute("aria-label","Preview card");
+        card.dataset.symbol=symbol;
+        card.dataset.index=index;
+        card.disabled=true;
+        card.addEventListener("click",()=>flipMemoryCard(card));
+        memory$("memoryBoard").appendChild(card);
+    });
+
+    memory$("memoryMessage").textContent=language==="fa"
+        ?"👀 کارت‌ها رو خوب به خاطر بسپار!"
+        :"👀 Memorize the cards!";
+
+    memoryPreviewTimeout=setTimeout(()=>{
+        document.querySelectorAll("#memoryBoard .memory-card").forEach(card=>{
+            card.classList.remove("open");
+            card.textContent="";
+            card.disabled=false;
+            card.setAttribute("aria-label","Hidden card");
+        });
+
+        memoryPreviewing=false;
+        memoryLock=false;
+
+        memory$("memoryMessage").textContent=language==="fa"
+            ?"حالا نوبت توئه! جفت‌ها رو پیدا کن."
+            :"Your turn! Find the matching pairs.";
+    },3000);
+}
+
+function flipMemoryCard(card){
+    if(
+        memoryPreviewing||
+        memoryLock||
+        card.classList.contains("open")||
+        card.classList.contains("matched")
+    )return;
+
+    if(!memoryStarted){
+        memoryStarted=true;
+        memoryTimer=setInterval(()=>{
+            memorySeconds++;
+            memory$("memoryTime").textContent=formatMemoryTime(memorySeconds);
+        },1000);
+    }
+
+    card.classList.add("open");
+    card.textContent=card.dataset.symbol;
+
+    if(!memoryFirst){
+        memoryFirst=card;
+        return;
+    }
+
+    memorySecond=card;
+    memoryMoves++;
+    memory$("memoryMoves").textContent=memoryMoves;
+
+    if(memoryFirst.dataset.symbol===memorySecond.dataset.symbol){
+        memoryFirst.classList.add("matched");
+        memorySecond.classList.add("matched");
+
+        memoryFirst.disabled=true;
+        memorySecond.disabled=true;
+
+        memoryMatched++;
+        memory$("memoryPairs").textContent=memoryMatched+"/"+memoryPairCount();
+
+        memoryFirst=null;
+        memorySecond=null;
+
+        if(memoryMatched===memoryPairCount())finishMemoryGame();
+
+    }else{
+        memoryLock=true;
+
+        setTimeout(()=>{
+            memoryFirst.classList.remove("open");
+            memorySecond.classList.remove("open");
+
+            memoryFirst.textContent="";
+            memorySecond.textContent="";
+
+            memoryFirst=null;
+            memorySecond=null;
+            memoryLock=false;
+        },850);
+    }
+}
+
+function formatMemoryTime(s){
+    return String(Math.floor(s/60)).padStart(2,"0")+":"+
+        String(s%60).padStart(2,"0");
+}
+
+function finishMemoryGame(){
+    clearInterval(memoryTimer);
+
+    const base=memoryDifficulty==="easy"?100:
+        memoryDifficulty==="medium"?150:200;
+
+    const bonus=Math.max(
+        0,
+        base-
+        Math.max(0,memoryMoves-memoryPairCount())*3-
+        Math.floor(memorySeconds/10)*2
+    );
+
+    const earnedPoints=Math.max(10,Math.round(bonus/10));
+
+    memory$("memoryPoints").textContent=earnedPoints;
+
+    const bestKey="memoryBest_"+memoryDifficulty;
+    const oldBest=Number(localStorage.getItem(bestKey)||0);
+
+    if(!oldBest||memorySeconds<oldBest){
+        localStorage.setItem(bestKey,String(memorySeconds));
+    }
+
+    saveMemoryResult(earnedPoints);
+
+    memory$("memoryMessage").textContent=language==="fa"
+        ?"🎉 آفرین! همه جفت‌ها رو پیدا کردی. "+earnedPoints+" امتیاز گرفتی!"
+        :"🎉 Amazing! You found every pair. You earned "+earnedPoints+" AP!";
+}
+
+function saveMemoryResult(amount){
+    const total=Number(localStorage.getItem("arcadePoints")||0);
+    localStorage.setItem("arcadePoints",String(total+amount));
+
+    const totalPlayed=Number(localStorage.getItem("arcadePlayed")||0);
+    localStorage.setItem("arcadePlayed",String(totalPlayed+1));
+
+    const gameHistory=JSON.parse(localStorage.getItem("arcadeHistory")||"[]");
+
+    gameHistory.unshift({
+        game:"Memory Match",
+        score:amount,
+        points:amount,
+        date:new Date().toISOString()
+    });
+
+    localStorage.setItem("arcadeHistory",JSON.stringify(gameHistory));
+}
+
+function updateMemoryMessage(){
+    if(memoryPreviewing)return;
+    if(memoryMatched===memoryPairCount()&&memoryMatched!==0)return;
+
+    memory$("memoryMessage").textContent=language==="fa"
+        ?"یک کارت رو انتخاب کن و بازی رو شروع کن!"
+        :"Choose a card to begin!";
+}
+
+/* NUMBER GUESS GAME */
+const numberTranslations={
+    en:{
+        back:"← BACK",
+        lang:"فارسی",
+        eyebrow:"THE NUMBER CHALLENGE",
+        title:"Number<br>Guess.",
+        subtitle:"A secret number is waiting. Can you find it?",
+        range:"CHOOSE A NUMBER BETWEEN 1 — 100",
+        placeholder:"Your guess...",
+        guess:"GUESS",
+        newGame:"↻ NEW GAME",
+        initial:"Make your first guess to begin.",
+        stats:"Your Stats",
+        attempts:"Attempts",
+        points:"Earned AP",
+        best:"Best Attempts",
+        rulesTitle:"How to Play",
+        rules:"<strong>01.</strong> Pick a number from 1 to 100.<br><strong>02.</strong> Get higher or lower hints.<br><strong>03.</strong> Find the secret number.<br><strong>04.</strong> Fewer guesses = more points.",
+        higher:"Too low! Try a higher number ↑",
+        lower:"Too high! Try a lower number ↓",
+        correct:"PERFECT! You found the secret number!",
+        invalid:"Enter a number between 1 and 100."
+    },
+    fa:{
+        back:"→ بازگشت",
+        lang:"English",
+        eyebrow:"چالش حدس عدد",
+        title:"عدد رو<br>حدس بزن.",
+        subtitle:"یه عدد مخفی منتظرته. می‌تونی پیداش کنی؟",
+        range:"یک عدد بین ۱ تا ۱۰۰ انتخاب کن",
+        placeholder:"حدست رو وارد کن...",
+        guess:"حدس بزن",
+        newGame:"↻ بازی جدید",
+        initial:"اولین حدست رو وارد کن تا شروع کنیم.",
+        stats:"آمار تو",
+        attempts:"تعداد حدس‌ها",
+        points:"امتیاز کسب‌شده",
+        best:"بهترین رکورد",
+        rulesTitle:"روش بازی",
+        rules:"<strong>۰۱.</strong> یک عدد بین ۱ تا ۱۰۰ انتخاب کن.<br><strong>۰۲.</strong> راهنمایی بالاتر یا پایین‌تر می‌گیری.<br><strong>۰۳.</strong> عدد مخفی رو پیدا کن.<br><strong>۰۴.</strong> حدس کمتر = امتیاز بیشتر.",
+        higher:"عدد مخفی بزرگ‌تره! بالاتر برو ↑",
+        lower:"عدد مخفی کوچک‌تره! پایین‌تر بیا ↓",
+        correct:"عالیه! عدد مخفی رو پیدا کردی!",
+        invalid:"یک عدد بین ۱ تا ۱۰۰ وارد کن."
+    }
+};
+
+let numberTarget=0;
+let numberAttempts=0;
+let numberFinished=false;
+let numberEarnedPoints=0;
+let numberBestAttempts=Number(localStorage.getItem("numberGuessBest"))||null;
+let numberMessageKey="";
+
+const number$=id=>document.getElementById(id);
+
+function updateNumberLanguage(){
+    const t=numberTranslations[language];
+
+    document.body.classList.toggle("fa",language==="fa");
+
+    number$("numberLangBtn").textContent=t.lang;
+    number$("numberBackBtn").textContent=t.back;
+    number$("numberEyebrow").textContent=t.eyebrow;
+    number$("numberTitle").innerHTML=t.title;
+    number$("numberSubtitle").textContent=t.subtitle;
+    number$("numberRange").textContent=t.range;
+    number$("numberGuessInput").placeholder=t.placeholder;
+    number$("numberGuessBtn").textContent=t.guess;
+    number$("numberNewBtn").textContent=t.newGame;
+    number$("numberStatsTitle").textContent=t.stats;
+    number$("numberAttemptsLabel").textContent=t.attempts;
+    number$("numberPointsLabel").textContent=t.points;
+    number$("numberBestLabel").textContent=t.best;
+    number$("numberRulesTitle").textContent=t.rulesTitle;
+    number$("numberRules").innerHTML=t.rules;
+
+    if(numberFinished){
+        number$("numberMessage").textContent=t.correct+" +"+numberEarnedPoints+" "+t.points;
+    }else if(numberMessageKey){
+        number$("numberMessage").textContent=t[numberMessageKey];
+    }else{
+        number$("numberMessage").textContent=t.initial;
+    }
+}
+
+function updateNumberStats(){
+    number$("numberAttempts").textContent=numberAttempts;
+    number$("numberPoints").textContent=numberEarnedPoints;
+    number$("numberBest").textContent=numberBestAttempts===null?"—":numberBestAttempts;
+}
+
+function startNumberGame(){
+    numberTarget=Math.floor(Math.random()*100)+1;
+    numberAttempts=0;
+    numberFinished=false;
+    numberEarnedPoints=0;
+    numberMessageKey="";
+
+    number$("numberText").textContent="?";
+    number$("numberDisplay").classList.remove("reveal");
+    number$("numberMessage").className="number-message";
+    number$("numberGuessInput").value="";
+    number$("numberGuessInput").disabled=false;
+    number$("numberGuessBtn").disabled=false;
+
+    updateNumberStats();
+    updateNumberLanguage();
+    number$("numberGuessInput").focus();
+}
+
+function makeNumberGuess(){
+    if(numberFinished)return;
+
+    const value=Number(number$("numberGuessInput").value);
+    const t=numberTranslations[language];
+
+    if(!Number.isInteger(value)||value<1||value>100){
+        number$("numberMessage").textContent=t.invalid;
+        number$("numberMessage").className="number-message error";
+        numberMessageKey="";
+        return;
+    }
+
+    numberAttempts++;
+    number$("numberAttempts").textContent=numberAttempts;
+
+    if(value<numberTarget){
+        numberMessageKey="higher";
+        number$("numberMessage").textContent=t.higher;
+        number$("numberMessage").className="number-message";
+    }else if(value>numberTarget){
+        numberMessageKey="lower";
+        number$("numberMessage").textContent=t.lower;
+        number$("numberMessage").className="number-message";
+    }else{
+        finishNumberGame();
+    }
+
+    number$("numberGuessInput").value="";
+    number$("numberGuessInput").focus();
+}
+
+function finishNumberGame(){
+    numberFinished=true;
+    numberMessageKey="";
+
+    numberEarnedPoints=Math.max(10,100-((numberAttempts-1)*10));
+
+    number$("numberText").textContent=numberTarget;
+    number$("numberDisplay").classList.add("reveal");
+
+    const t=numberTranslations[language];
+    number$("numberMessage").textContent=
+        t.correct+" +"+numberEarnedPoints+" "+t.points;
+    number$("numberMessage").className="number-message success";
+
+    number$("numberGuessInput").disabled=true;
+    number$("numberGuessBtn").disabled=true;
+
+    if(numberBestAttempts===null||numberAttempts<numberBestAttempts){
+        numberBestAttempts=numberAttempts;
+        localStorage.setItem("numberGuessBest",String(numberBestAttempts));
+    }
+
+    updateNumberStats();
+    saveNumberResult();
+}
+
+function saveNumberResult(){
+    const total=Number(localStorage.getItem("arcadePoints")||0);
+    localStorage.setItem("arcadePoints",String(total+numberEarnedPoints));
+
+    const totalPlayed=Number(localStorage.getItem("arcadePlayed")||0);
+    localStorage.setItem("arcadePlayed",String(totalPlayed+1));
+
+    const gameHistory=JSON.parse(localStorage.getItem("arcadeHistory")||"[]");
+
+    gameHistory.unshift({
+        game:"Number Guess",
+        score:numberAttempts,
+        points:numberEarnedPoints,
+        date:new Date().toISOString()
+    });
+
+    localStorage.setItem("arcadeHistory",JSON.stringify(gameHistory));
+}
+
+number$("numberGuessInput").addEventListener("keydown",function(event){
+    if(event.key==="Enter")makeNumberGuess();
+});
+
+/* WORD GUESS GAME */
+const wordList=[
+ {word:"فیل",category:"حیوانات",hint:"حیوان بزرگی که خرطوم دارد."},
+ {word:"گربه",category:"حیوانات",hint:"حیوان خانگی که میو میو می‌کند."},
+ {word:"پنگوئن",category:"حیوانات",hint:"پرنده‌ای که نمی‌تواند پرواز کند."},
+ {word:"شیر",category:"حیوانات",hint:"به او لقب سلطان جنگل داده‌اند."},
+ {word:"کامپیوتر",category:"فناوری",hint:"با آن می‌توانی بازی کنی و کار انجام بدهی."},
+ {word:"کیبورد",category:"فناوری",hint:"برای تایپ کردن از آن استفاده می‌کنی."},
+ {word:"موبایل",category:"فناوری",hint:"وسیله‌ای که همیشه می‌توانی همراهت داشته باشی."},
+ {word:"الماس",category:"سنگ‌های قیمتی",hint:"سنگی بسیار ارزشمند و درخشان."},
+ {word:"زمین",category:"فضا",hint:"ما روی این سیاره زندگی می‌کنیم."},
+ {word:"موشک",category:"فضا",hint:"می‌تواند به فضا سفر کند."},
+ {word:"شکلات",category:"خوراکی",hint:"یک خوراکی شیرین و خوشمزه."},
+ {word:"فوتبال",category:"ورزش",hint:"ورزشی محبوب که با توپ بازی می‌شود."},
+ {word:"گیتار",category:"موسیقی",hint:"یک ساز موسیقی با سیم‌های مختلف."},
+ {word:"قلعه",category:"مکان‌ها",hint:"ساختمان بزرگی که پادشاهان در آن زندگی می‌کردند."},
+ {word:"کوهستان",category:"طبیعت",hint:"منطقه‌ای پر از کوه‌های بلند."},
+ {word:"دریا",category:"طبیعت",hint:"آب بسیار بزرگی که ساحل دارد."}
+];
+
+const wordAlphabet=[
+ "ا","آ","ب","پ","ت","ث","ج",
+ "چ","ح","خ","د","ذ","ر","ز",
+ "ژ","س","ش","ص","ض","ط","ظ",
+ "ع","غ","ف","ق","ک","گ","ل",
+ "م","ن","و","ه","ی"
+];
+
+let currentWordGuess=null;
+let guessedWordLetters=[];
+let wordMistakeCount=0;
+let wordGameFinished=false;
+let wordEarnedPoints=0;
+let wordWinCount=0;
+let wordAwarded=false;
+
+const word$=id=>document.getElementById(id);
+
+function newWordGame(){
+    currentWordGuess=wordList[Math.floor(Math.random()*wordList.length)];
+    guessedWordLetters=[];
+    wordMistakeCount=0;
+    wordGameFinished=false;
+    wordEarnedPoints=0;
+    wordAwarded=false;
+
+    word$("wordMessage").textContent="برای شروع یک حرف انتخاب کن!";
+    word$("wordCategory").textContent="✦ دسته‌بندی: "+currentWordGuess.category;
+    word$("wordHint").textContent="راهنمایی: "+currentWordGuess.hint;
+
+    renderWordGuessWord();
+    renderWordKeyboard();
+    updateWordStats();
+}
+
+function renderWordGuessWord(){
+    if(!currentWordGuess)return;
+
+    word$("wordDisplay").innerHTML="";
+
+    [...currentWordGuess.word].forEach(letter=>{
+        const slot=document.createElement("div");
+        slot.className="word-letter-slot"+(guessedWordLetters.includes(letter)?" revealed":"");
+        slot.textContent=guessedWordLetters.includes(letter)||wordGameFinished?letter:"";
+        word$("wordDisplay").appendChild(slot);
+    });
+}
+
+function renderWordKeyboard(){
+    word$("wordKeyboard").innerHTML="";
+
+    wordAlphabet.forEach(letter=>{
+        const key=document.createElement("button");
+        key.className="word-key";
+        key.textContent=letter;
+        key.disabled=guessedWordLetters.includes(letter)||wordGameFinished;
+
+        if(guessedWordLetters.includes(letter)){
+            key.classList.add(currentWordGuess.word.includes(letter)?"correct":"wrong");
+        }
+
+        key.onclick=()=>guessWordLetter(letter);
+        word$("wordKeyboard").appendChild(key);
+    });
+}
+
+function guessWordLetter(letter){
+    if(
+        !currentWordGuess||
+        wordGameFinished||
+        guessedWordLetters.includes(letter)||
+        document.getElementById("wordScreen").style.display==="none"
+    )return;
+
+    guessedWordLetters.push(letter);
+
+    if([...currentWordGuess.word].includes(letter)){
+        word$("wordMessage").textContent="آفرین! این حرف توی کلمه هست.";
+
+        if([...currentWordGuess.word].every(char=>guessedWordLetters.includes(char))){
+            winWordGame();
+        }
+    }else{
+        wordMistakeCount++;
+        word$("wordMessage").textContent="این حرف توی کلمه نیست! دوباره تلاش کن.";
+
+        if(wordMistakeCount>=6){
+            wordGameFinished=true;
+            word$("wordMessage").textContent="بازی تموم شد! کلمه این بود: "+currentWordGuess.word;
+        }
+    }
+
+    renderWordGuessWord();
+    renderWordKeyboard();
+    updateWordStats();
+}
+
+function winWordGame(){
+    wordGameFinished=true;
+
+    if(wordAwarded)return;
+    wordAwarded=true;
+
+    wordEarnedPoints=Math.max(10,70-(wordMistakeCount*10));
+    wordWinCount++;
+
+    word$("wordMessage").textContent="عالیه! کلمه رو پیدا کردی!";
+
+    const total=Number(localStorage.getItem("arcadePoints"))||0;
+    const totalPlayed=Number(localStorage.getItem("arcadePlayed"))||0;
+    let gameHistory=JSON.parse(localStorage.getItem("arcadeHistory")||"[]");
+
+    localStorage.setItem("arcadePoints",total+wordEarnedPoints);
+    localStorage.setItem("arcadePlayed",totalPlayed+1);
+
+    gameHistory.unshift({
+        game:"Word Guess",
+        score:wordMistakeCount,
+        points:wordEarnedPoints,
+        date:new Date().toISOString()
+    });
+
+    localStorage.setItem("arcadeHistory",JSON.stringify(gameHistory));
+
+    renderWordGuessWord();
+    renderWordKeyboard();
+    updateWordStats();
+}
+
+function updateWordStats(){
+    word$("wordMistakes").textContent=toPersianWordNumber(wordMistakeCount)+" / ۶";
+    word$("wordPoints").textContent=toPersianWordNumber(wordEarnedPoints);
+    word$("wordWins").textContent=toPersianWordNumber(wordWinCount);
+}
+
+function toPersianWordNumber(number){
+    return String(number).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+document.addEventListener("keydown",event=>{
+    if(document.getElementById("wordScreen").style.display==="none")return;
+
+    if(event.key.length===1){
+        const letter=event.key.replace(/ي/g,"ی").replace(/ك/g,"ک");
+        if(wordAlphabet.includes(letter))guessWordLetter(letter);
+    }
+});
+
+applyLanguage();
+updateStats();
+</script>
+
+</body>
+</html>

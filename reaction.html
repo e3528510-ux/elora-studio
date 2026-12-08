@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELORA STUDIO | Reaction Test</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #151513;
+    --panel: #201f1b;
+    --panel2: #292720;
+    --cream: #e9dfca;
+    --muted: #9c9587;
+    --gold: #b18a55;
+    --gold-light: #d0ad78;
+    --line: rgba(210,190,150,.15);
+    --red: #783d35;
+    --green: #526b4c;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 0%, #30291f 0%, transparent 42%),
+        var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    padding: 25px;
+}
+
+body.fa {
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.topbar {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0 25px;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold-light);
+}
+
+.back {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.back:hover {
+    color: var(--cream);
+    border-color: var(--gold);
+}
+
+.language {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 9px 13px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 55px auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 58px);
+    margin: 12px 0;
+}
+
+body.fa h1 {
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+body.fa .stat-value {
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+.game-panel {
+    background: linear-gradient(145deg, #24221d, #1b1a17);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.game-area {
+    min-height: 330px;
+    border-radius: 12px;
+    background: #30251f;
+    border: 1px solid rgba(255,255,255,.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    transition: background .2s;
+    user-select: none;
+}
+
+.game-area.waiting {
+    background: #783d35;
+}
+
+.game-area.ready {
+    background: #526b4c;
+}
+
+.game-area.too-soon {
+    background: #783d35;
+}
+
+.game-area.finished {
+    background: #292720;
+}
+
+.game-message {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 5vw, 42px);
+    font-weight: 800;
+    color: var(--cream);
+    margin-bottom: 12px;
+}
+
+body.fa .game-message {
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+.game-description {
+    color: rgba(255,255,255,.75);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.game-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: var(--gold);
+    color: #171512;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--line);
+    padding: 13px 24px;
+    border-radius: 8px;
+}
+
+.secondary-btn:hover {
+    border-color: var(--gold);
+}
+
+.tip {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 23px;
+    line-height: 1.8;
+}
+
+.result {
+    color: var(--gold-light);
+    font-size: 15px;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.footer {
+    text-align: center;
+    color: #716b60;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 45px;
+}
+
+@media(max-width:600px) {
+    body { padding: 15px; }
+    .container { margin-top: 35px; }
+    .stats { gap: 8px; }
+    .stat { padding: 13px 5px; }
+    .stat-value { font-size: 22px; }
+    .game-area { min-height: 280px; }
+}
+
+.creator-credit{padding:10px 12px 14px;text-align:center;font-size:10px;letter-spacing:.2em;color:#aaa49a;font-weight:700;}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="back" href="index.html" id="backBtn">← BACK</a>
+
+    <div class="logo"><img src="elora-mark.jpg" alt="" style="width:38px;height:28px;object-fit:cover;vertical-align:middle;margin-right:8px;border-radius:5px"> ELORA <span>STUDIO</span></div>
+
+    <button class="language" id="languageBtn" onclick="toggleLanguage()">FA</button>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <div class="eyebrow" id="eyebrow">ARCADE CHALLENGE / 003</div>
+        <h1 id="title">REACTION TEST</h1>
+        <p class="subtitle" id="subtitle">How fast are your reflexes?</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-label" id="lastLabel">LAST TIME</div>
+            <div class="stat-value" id="lastTime">--</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label" id="bestLabel">PERSONAL BEST</div>
+            <div class="stat-value" id="bestTime">--</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label" id="pointsLabel">TOTAL AP</div>
+            <div class="stat-value" id="totalPoints">0</div>
+        </div>
+
+    </section>
+
+    <section class="game-panel">
+
+        <div class="game-area" id="gameArea">
+
+            <div class="game-icon" id="gameIcon">⚡</div>
+
+            <div class="game-message" id="gameMessage">
+                READY TO TEST?
+            </div>
+
+            <div class="game-description" id="gameDescription">
+                Press start and wait for the green screen.
+            </div>
+
+            <div class="result" id="result"></div>
+
+        </div>
+
+        <div class="controls">
+            <button class="primary-btn" id="startBtn" onclick="startGame()">
+                START TEST
+            </button>
+
+            <button class="secondary-btn" id="resetBtn" onclick="resetGame()">
+                RESET
+            </button>
+        </div>
+
+    </section>
+
+    <p class="tip" id="tip">
+        Don't click too early! Click as soon as the screen turns green.
+    </p>
+
+</main>
+
+<footer class="footer">
+    ELORA STUDIO · EST. 2026
+<div class="creator-credit">CREATED BY ELENA KAZEMI</div>
+</footer>
+
+<script>
+const gameArea = document.getElementById("gameArea");
+const gameMessage = document.getElementById("gameMessage");
+const gameDescription = document.getElementById("gameDescription");
+const gameIcon = document.getElementById("gameIcon");
+const result = document.getElementById("result");
+const startBtn = document.getElementById("startBtn");
+
+let state = "idle";
+let startTime = 0;
+let timeout = null;
+let language = localStorage.getItem("arcadeLanguage") || "en";
+let best = Number(localStorage.getItem("reactionBest") || 0);
+let last = 0;
+let totalPoints = Number(localStorage.getItem("arcadePoints") || 0);
+
+const translations = {
+    en: {
+        back: "← BACK",
+        eyebrow: "ARCADE CHALLENGE / 003",
+        title: "REACTION TEST",
+        subtitle: "How fast are your reflexes?",
+        last: "LAST TIME",
+        best: "PERSONAL BEST",
+        points: "TOTAL AP",
+        ready: "READY TO TEST?",
+        readyDesc: "Press start and wait for the green screen.",
+        start: "START TEST",
+        reset: "RESET",
+        tip: "Don't click too early! Click as soon as the screen turns green.",
+        waiting: "WAIT FOR GREEN...",
+        waitingDesc: "Stay focused. Don't click yet!",
+        go: "CLICK NOW!",
+        goDesc: "Click anywhere in this area!",
+        early: "TOO EARLY!",
+        earlyDesc: "You clicked before the green signal. Try again!",
+        again: "TRY AGAIN",
+        result: "YOUR REACTION",
+        newBest: "NEW PERSONAL BEST!",
+        pointsEarned: "AP EARNED",
+        finished: "GREAT REFLEXES!",
+        finishedDesc: "Your reaction time has been recorded.",
+        ms: "ms",
+        noRecord: "--"
+    },
+    fa: {
+        back: "← بازگشت",
+        eyebrow: "چالش آرکید / ۰۰۳",
+        title: "تست سرعت واکنش",
+        subtitle: "سرعت واکنشت چقدره؟",
+        last: "آخرین رکورد",
+        best: "بهترین رکورد",
+        points: "مجموع امتیاز",
+        ready: "آماده‌ای؟",
+        readyDesc: "شروع رو بزن و منتظر صفحه سبز بمون.",
+        start: "شروع بازی",
+        reset: "شروع مجدد",
+        tip: "زود کلیک نکن! به محض سبز شدن صفحه کلیک کن.",
+        waiting: "منتظر سبز شدن...",
+        waitingDesc: "تمرکز کن! هنوز کلیک نکن.",
+        go: "حالا کلیک کن!",
+        goDesc: "هر جای این قسمت کلیک کن!",
+        early: "خیلی زود کلیک کردی!",
+        earlyDesc: "قبل از علامت سبز کلیک کردی. دوباره امتحان کن!",
+        again: "تلاش دوباره",
+        result: "زمان واکنش تو",
+        newBest: "رکورد جدید!",
+        pointsEarned: "امتیاز دریافتی",
+        finished: "عالی بود!",
+        finishedDesc: "زمان واکنشت ثبت شد.",
+        ms: "میلی‌ثانیه",
+        noRecord: "--"
+    }
+};
+
+function t(key) {
+    return translations[language][key];
+}
+
+function updateLanguage() {
+    document.body.classList.toggle("fa", language === "fa");
+    document.documentElement.lang = language;
+
+    document.getElementById("languageBtn").textContent =
+        language === "en" ? "FA" : "EN";
+
+    document.getElementById("backBtn").textContent = t("back");
+    document.getElementById("eyebrow").textContent = t("eyebrow");
+    document.getElementById("title").textContent = t("title");
+    document.getElementById("subtitle").textContent = t("subtitle");
+    document.getElementById("lastLabel").textContent = t("last");
+    document.getElementById("bestLabel").textContent = t("best");
+    document.getElementById("pointsLabel").textContent = t("points");
+    document.getElementById("resetBtn").textContent = t("reset");
+    document.getElementById("tip").textContent = t("tip");
+
+    if (state === "idle") showIdle();
+    if (state === "waiting") {
+        gameMessage.textContent = t("waiting");
+        gameDescription.textContent = t("waitingDesc");
+    }
+    if (state === "ready") {
+        gameMessage.textContent = t("go");
+        gameDescription.textContent = t("goDesc");
+    }
+    if (state === "early") showEarly();
+    if (state === "finished") {
+        gameMessage.textContent = t("finished");
+        gameDescription.textContent = t("finishedDesc");
+        startBtn.textContent = t("again");
+    }
+
+    updateStats();
+}
+
+function toggleLanguage() {
+    language = language === "en" ? "fa" : "en";
+    localStorage.setItem("arcadeLanguage", language);
+    updateLanguage();
+}
+
+function updateStats() {
+    document.getElementById("lastTime").textContent =
+        last ? last + " " + t("ms") : t("noRecord");
+
+    document.getElementById("bestTime").textContent =
+        best ? best + " " + t("ms") : t("noRecord");
+
+    document.getElementById("totalPoints").textContent = totalPoints;
+}
+
+function showIdle() {
+    gameArea.className = "game-area";
+    gameIcon.textContent = "⚡";
+    gameMessage.textContent = t("ready");
+    gameDescription.textContent = t("readyDesc");
+    result.textContent = "";
+    startBtn.textContent = t("start");
+}
+
+function startGame() {
+    clearTimeout(timeout);
+
+    state = "waiting";
+    gameArea.className = "game-area waiting";
+    gameIcon.textContent = "⏳";
+    gameMessage.textContent = t("waiting");
+    gameDescription.textContent = t("waitingDesc");
+    result.textContent = "";
+    startBtn.disabled = true;
+    startBtn.style.opacity = ".5";
+
+    const delay = Math.floor(Math.random() * 3000) + 2000;
+
+    timeout = setTimeout(() => {
+        if (state !== "waiting") return;
+
+        state = "ready";
+        gameArea.className = "game-area ready";
+        gameIcon.textContent = "⚡";
+        gameMessage.textContent = t("go");
+        gameDescription.textContent = t("goDesc");
+        startTime = performance.now();
+    }, delay);
+}
+
+function showEarly() {
+    gameArea.className = "game-area too-soon";
+    gameIcon.textContent = "✕";
+    gameMessage.textContent = t("early");
+    gameDescription.textContent = t("earlyDesc");
+    result.textContent = "";
+    startBtn.textContent = t("again");
+    startBtn.disabled = false;
+    startBtn.style.opacity = "1";
+}
+
+function finishGame() {
+    const reaction = Math.round(performance.now() - startTime);
+
+    state = "finished";
+    last = reaction;
+
+    const isNewBest = !best || reaction < best;
+
+    if (isNewBest) {
+        best = reaction;
+        localStorage.setItem("reactionBest", best);
+    }
+
+    const earned = reaction < 250 ? 10 : reaction < 400 ? 7 : 5;
+
+    totalPoints += earned;
+    localStorage.setItem("arcadePoints", totalPoints);
+
+    let played = Number(localStorage.getItem("arcadePlayed") || 0);
+    localStorage.setItem("arcadePlayed", played + 1);
+
+    let history = JSON.parse(localStorage.getItem("arcadeHistory") || "[]");
+
+    history.unshift({
+        game: "Reaction Test",
+        score: reaction,
+        points: earned,
+        date: new Date().toISOString()
+    });
+
+    localStorage.setItem("arcadeHistory", JSON.stringify(history.slice(0, 20)));
+
+    gameArea.className = "game-area finished";
+    gameIcon.textContent = "🏆";
+    gameMessage.textContent = t("finished");
+    gameDescription.textContent = t("finishedDesc");
+
+    result.textContent =
+        t("result") + ": " + reaction + " " + t("ms") +
+        (isNewBest ? " · " + t("newBest") : "") +
+        " · +" + earned + " AP";
+
+    startBtn.textContent = t("again");
+    startBtn.disabled = false;
+    startBtn.style.opacity = "1";
+
+    updateStats();
+}
+
+function handleClick() {
+    if (state === "waiting") {
+        clearTimeout(timeout);
+        state = "early";
+        showEarly();
+        return;
+    }
+
+    if (state === "ready") {
+        finishGame();
+    }
+}
+
+function resetGame() {
+    clearTimeout(timeout);
+    state = "idle";
+    startBtn.disabled = false;
+    startBtn.style.opacity = "1";
+    showIdle();
+}
+
+gameArea.addEventListener("click", handleClick);
+
+startBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    if (state === "idle" || state === "early" || state === "finished") {
+        startGame();
+    }
+});
+
+updateLanguage();
+showIdle();
+updateStats();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELORA STUDIO | Tic Tac Toe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
+:root {
+    --black: #11110f;
+    --panel: #1b1a17;
+    --panel2: #24221d;
+    --gold: #b28a4c;
+    --gold-light: #d7b77b;
+    --cream: #eee5d3;
+    --muted: #9c9485;
+    --red: #713c36;
+    --border: rgba(190,151,91,.28);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 25%, #29251d 0%, #171613 45%, #0c0c0b 100%);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    padding: 25px 16px 55px;
+}
+
+body.fa {
+    font-family: Tahoma, sans-serif;
+    direction: rtl;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.topbar {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+}
+
+.top-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.top-btn {
+    background: #201e19;
+    border: 1px solid var(--border);
+    color: var(--cream);
+    border-radius: 7px;
+    padding: 10px 15px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.top-btn:hover {
+    background: #30291e;
+    border-color: var(--gold);
+}
+
+.machine-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.machine {
+    position: relative;
+    background:
+        linear-gradient(145deg, #302b22, #171613 35%, #201e19 75%, #11110f);
+    border: 2px solid #6f5635;
+    border-radius: 24px;
+    padding: 15px;
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.65),
+        inset 0 0 0 4px rgba(0,0,0,.5),
+        inset 0 0 25px rgba(196,151,82,.08);
+}
+
+.machine:before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(215,183,123,.22);
+    border-radius: 18px;
+    pointer-events: none;
+}
+
+.machine-inner {
+    position: relative;
+    z-index: 1;
+    background: #11110f;
+    border: 1px solid rgba(190,151,91,.3);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.marquee {
+    position: relative;
+    padding: 28px 20px 24px;
+    text-align: center;
+    background:
+        linear-gradient(180deg, #33291c, #211c15 75%, #171510);
+    border-bottom: 3px solid #8a693b;
+    overflow: hidden;
+}
+
+.marquee:before,
+.marquee:after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #b18b52;
+    font-size: 25px;
+    opacity: .7;
+}
+
+.marquee:before { left: 25px; }
+.marquee:after { right: 25px; }
+
+.marquee-small {
+    color: #bca77f;
+    font-size: 9px;
+    letter-spacing: 5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.marquee h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 6vw, 48px);
+    letter-spacing: 4px;
+    color: #f0dfbd;
+    text-shadow: 0 3px 0 #59452b;
+}
+
+.marquee-line {
+    width: 90px;
+    height: 2px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.game-content {
+    padding: 24px clamp(13px, 4vw, 32px) 28px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.mode-panel {
+    background: linear-gradient(145deg, #211f1a, #171613);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.section-label {
+    display: block;
+    color: #b9a17a;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.mode-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.mode-btn {
+    background: #141310;
+    color: #aaa08e;
+    border: 1px solid #49402f;
+    border-radius: 7px;
+    padding: 12px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #735633, #49351f);
+    color: #fff0d3;
+    border-color: #c19a5e;
+    box-shadow: inset 0 0 15px rgba(220,180,112,.12);
+}
+
+.difficulty-area {
+    margin-top: 15px;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.difficulty-btn {
+    flex: 1;
+    background: #141310;
+    border: 1px solid #3c372d;
+    border-radius: 6px;
+    color: #9c9485;
+    padding: 9px 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.difficulty-btn.active {
+    color: #ead4ac;
+    border-color: #9d7745;
+    background: #30271b;
+}
+
+.score-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.score-box {
+    text-align: center;
+    background: linear-gradient(145deg, #24211b, #171613);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 5px;
+}
+
+.score-symbol {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gold-light);
+}
+
+.score-number {
+    font-size: 23px;
+    font-weight: 800;
+    margin-top: 3px;
+    color: var(--cream);
+}
+
+.score-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+.status {
+    min-height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #1b1915;
+    border: 1px solid rgba(190,151,91,.25);
+    border-radius: 8px;
+    color: #dfc79e;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    padding: 10px;
+}
+
+.board-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 0 auto 19px;
+}
+
+.side-decoration {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    color: #947345;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    opacity: .65;
+    user-select: none;
+}
+
+.board-frame {
+    background: linear-gradient(145deg, #80613a, #302517 45%, #a17b47);
+    padding: 7px;
+    border-radius: 13px;
+    box-shadow: 0 9px 25px rgba(0,0,0,.45);
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: min(66vw, 330px);
+    aspect-ratio: 1;
+    background: #100f0d;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.cell {
+    border: 1px solid rgba(190,151,91,.2);
+    border-radius: 6px;
+    background: linear-gradient(145deg, #29251e, #1a1814);
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 10vw, 65px);
+    font-weight: 800;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .18s;
+}
+
+.cell:hover:not(:disabled) {
+    background: #383024;
+    border-color: #a7834e;
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.cell.x {
+    color: #d0ad76;
+    text-shadow: 0 2px 12px rgba(208,173,118,.2);
+}
+
+.cell.o {
+    color: #b66f61;
+    text-shadow: 0 2px 12px rgba(182,111,97,.2);
+}
+
+.cell.winner {
+    background: #51402a;
+    border-color: #e0b66e;
+    box-shadow: inset 0 0 20px rgba(224,182,110,.18);
+}
+
+.game-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.primary-btn {
+    color: #17130e;
+    background: linear-gradient(135deg, #d5b77e, #a77c43);
+    border: 1px solid #e4c995;
+}
+
+.primary-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: #201e19;
+    border: 1px solid #675238;
+    color: #d5c3a3;
+}
+
+.secondary-btn:hover {
+    background: #30291e;
+}
+
+.note {
+    text-align: center;
+    color: #827969;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 19px;
+}
+
+.machine-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    background: linear-gradient(180deg, #211d16, #14120f);
+    border-top: 2px solid #705431;
+    color: #9b815b;
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.footer-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b18b52;
+    box-shadow: 0 0 8px rgba(177,139,82,.5);
+}
+
+body.fa .brand,
+body.fa .marquee h1,
+body.fa .marquee-small,
+body.fa .eyebrow,
+body.fa .section-label,
+body.fa .score-label,
+body.fa .machine-footer {
+    letter-spacing: 0;
+}
+
+body.fa .marquee h1 {
+    font-family: Tahoma, sans-serif;
+}
+
+body.fa .marquee-small {
+    font-size: 10px;
+}
+
+body.fa .topbar,
+body.fa .top-actions {
+    direction: rtl;
+}
+
+@media(max-width: 520px) {
+    body { padding: 15px 9px 35px; }
+    .machine { padding: 9px; border-radius: 17px; }
+    .marquee { padding: 24px 12px 20px; }
+    .marquee:before { left: 12px; }
+    .marquee:after { right: 12px; }
+    .game-content { padding: 19px 10px 23px; }
+    .side-decoration { font-size: 25px; }
+    .board-area { gap: 8px; }
+    .action-btn { padding: 11px 14px; }
+    .top-btn { padding: 9px 11px; }
+}
+
+
+.creator-credit{padding:10px 12px 14px;text-align:center;font-size:10px;letter-spacing:.2em;color:#aaa49a;font-weight:700;}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="brand"><img src="elora-mark.jpg" alt="" style="width:38px;height:28px;object-fit:cover;vertical-align:middle;margin-right:8px;border-radius:5px"> ELORA STUDIO</div>
+    <div class="top-actions">
+        <button class="top-btn" id="languageBtn">فارسی</button>
+        <button class="top-btn" id="backBtn">← HOME</button>
+    </div>
+</div>
+
+<main class="machine-wrap">
+<div class="machine">
+<div class="machine-inner">
+
+    <header class="marquee">
+        <div class="marquee-small">THE CLASSIC GAME COLLECTION</div>
+        <h1>TIC TAC TOE</h1>
+        <div class="marquee-line"></div>
+    </header>
+
+    <section class="game-content">
+
+        <div class="intro">
+            <div class="eyebrow" id="eyebrow">ARCADE CLASSIC · NO. 02</div>
+            <p class="subtitle" id="subtitle">A timeless battle of X and O.</p>
+        </div>
+
+        <div class="mode-panel">
+            <span class="section-label" id="modeLabel">SELECT GAME MODE</span>
+
+            <div class="mode-buttons">
+                <button class="mode-btn active" id="aiMode">VS COMPUTER</button>
+                <button class="mode-btn" id="twoMode">2 PLAYERS</button>
+            </div>
+
+            <div class="difficulty-area" id="difficultyArea">
+                <span class="section-label" id="difficultyLabel" style="margin-top:15px">AI DIFFICULTY</span>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" id="easyBtn">EASY</button>
+                    <button class="difficulty-btn" id="mediumBtn">MEDIUM</button>
+                    <button class="difficulty-btn" id="hardBtn">HARD</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="score-panel">
+            <div class="score-box">
+                <div class="score-symbol">X</div>
+                <div class="score-number" id="xScore">0</div>
+                <div class="score-label" id="xLabel">PLAYER X</div>
+            </div>
+
+            <div class="score-box">
+                <div class="score-symbol" style="color:#b66f61">O</div>
+                <div class="score-number" id="oScore">0</div>
+                <div class="score-label" id="oLabel">PLAYER O</div>
+            </div>
+
+            <div class="score-box">
+                <div class="score-symbol" style="color:#a59b88">＝</div>
+                <div class="score-number" id="drawScore">0</div>
+                <div class="score-label" id="drawLabel">DRAWS</div>
+            </div>
+        </div>
+
+        <div class="status" id="status">Your turn — X</div>
+
+        <div class="board-area">
+            <div class="side-decoration">
+                <span>✕</span>
+                <span>○</span>
+            </div>
+
+            <div class="board-frame">
+                <div class="board" id="board">
+                    <button class="cell" data-index="0"></button>
+                    <button class="cell" data-index="1"></button>
+                    <button class="cell" data-index="2"></button>
+                    <button class="cell" data-index="3"></button>
+                    <button class="cell" data-index="4"></button>
+                    <button class="cell" data-index="5"></button>
+                    <button class="cell" data-index="6"></button>
+                    <button class="cell" data-index="7"></button>
+                    <button class="cell" data-index="8"></button>
+                </div>
+            </div>
+
+            <div class="side-decoration">
+                <span>○</span>
+                <span>✕</span>
+            </div>
+        </div>
+
+        <div class="game-actions">
+            <button class="action-btn primary-btn" id="restart">NEW ROUND ↻</button>
+            <button class="action-btn secondary-btn" id="reset">RESET SCORES</button>
+        </div>
+
+        <p class="note" id="note">
+            Win against the computer or challenge a friend.<br>
+            Earn Arcade Points by playing!
+        </p>
+
+    </section>
+
+    <footer class="machine-footer">
+        <span class="footer-dot"></span>
+        ELORA STUDIO
+        <span>✦</span>
+        EST. 2026
+        <span class="footer-dot"></span>
+    <div class="creator-credit">CREATED BY ELENA KAZEMI</div>
+    </footer>
+
+</div>
+</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let board = Array(9).fill("");
+let currentPlayer = "X";
+let gameActive = true;
+let mode = "ai";
+let difficulty = "easy";
+let scores = { X: 0, O: 0, draw: 0 };
+let language = localStorage.getItem("arcadeLanguage") || "en";
+let aiThinking = false;
+
+const translations = {
+    en: {
+        eyebrow: "ARCADE CLASSIC · NO. 02",
+        subtitle: "A timeless battle of X and O.",
+        modeLabel: "SELECT GAME MODE",
+        aiMode: "VS COMPUTER",
+        twoMode: "2 PLAYERS",
+        difficultyLabel: "AI DIFFICULTY",
+        easy: "EASY",
+        medium: "MEDIUM",
+        hard: "HARD",
+        xLabel: "PLAYER X",
+        oLabel: "PLAYER O",
+        drawLabel: "DRAWS",
+        yourTurn: "Your turn — X",
+        oTurn: "Your turn — O",
+        aiTurn: "Computer is thinking...",
+        xWins: "X WINS!",
+        oWins: "O WINS!",
+        draw: "IT'S A DRAW!",
+        restart: "NEW ROUND ↻",
+        reset: "RESET SCORES",
+        note: "Win against the computer or challenge a friend.<br>Earn Arcade Points by playing!",
+        youWin: "YOU WIN! +10 AP",
+        youDraw: "DRAW! +3 AP",
+        youLose: "COMPUTER WINS!",
+        home: "← HOME"
+    },
+    fa: {
+        eyebrow: "بازی کلاسیک آرکید · شماره ۰۲",
+        subtitle: "یک رقابت همیشگی بین X و O",
+        modeLabel: "انتخاب حالت بازی",
+        aiMode: "بازی با کامپیوتر",
+        twoMode: "دو نفره",
+        difficultyLabel: "درجه سختی هوش مصنوعی",
+        easy: "آسان",
+        medium: "متوسط",
+        hard: "سخت",
+        xLabel: "بازیکن X",
+        oLabel: "بازیکن O",
+        drawLabel: "مساوی",
+        yourTurn: "نوبت توئه — X",
+        oTurn: "نوبت O",
+        aiTurn: "کامپیوتر در حال فکر کردنه...",
+        xWins: "X برنده شد!",
+        oWins: "O برنده شد!",
+        draw: "بازی مساوی شد!",
+        restart: "دور جدید ↻",
+        reset: "پاک کردن امتیازها",
+        note: "با کامپیوتر رقابت کن یا دوستت رو به چالش بکش.<br>با بازی کردن امتیاز آرکید بگیر!",
+        youWin: "تو بردی! ۱۰+ AP",
+        youDraw: "مساوی! ۳+ AP",
+        youLose: "کامپیوتر برنده شد!",
+        home: "خانه ←"
+    }
+};
+
+function t(key) {
+    return translations[language][key];
+}
+
+function setLanguage(lang) {
+    language = lang;
+    localStorage.setItem("arcadeLanguage", lang);
+
+    document.body.classList.toggle("fa", lang === "fa");
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+
+    $("languageBtn").textContent = lang === "fa" ? "English" : "فارسی";
+    $("backBtn").textContent = t("home");
+
+    [
+        "eyebrow", "subtitle", "modeLabel",
+        "aiMode", "twoMode", "difficultyLabel",
+        "xLabel", "oLabel", "drawLabel",
+        "restart", "reset", "note"
+    ].forEach(id => {
+        if ($(id)) $(id).innerHTML = t(id);
+    });
+
+    $("easyBtn").textContent = t("easy");
+    $("mediumBtn").textContent = t("medium");
+    $("hardBtn").textContent = t("hard");
+
+    updateStatus();
+}
+
+function updateStatus() {
+    if (!gameActive) return;
+
+    if (aiThinking) {
+        $("status").textContent = t("aiTurn");
+        return;
+    }
+
+    $("status").textContent =
+        currentPlayer === "X" ? t("yourTurn") : t("oTurn");
+}
+
+function updateScores() {
+    $("xScore").textContent = scores.X;
+    $("oScore").textContent = scores.O;
+    $("drawScore").textContent = scores.draw;
+}
+
+function renderBoard() {
+    document.querySelectorAll(".cell").forEach((cell, index) => {
+        cell.textContent = board[index];
+        cell.className = "cell";
+
+        if (board[index]) {
+            cell.classList.add(board[index].toLowerCase());
+        }
+
+        cell.disabled = !gameActive || board[index] !== "" || aiThinking;
+    });
+}
+
+const winPatterns = [
+    [0,1,2], [3,4,5], [6,7,8],
+    [0,3,6], [1,4,7], [2,5,8],
+    [0,4,8], [2,4,6]
+];
+
+function getWinner(b = board) {
+    for (const pattern of winPatterns) {
+        const [a, bIndex, c] = pattern;
+
+        if (b[a] && b[a] === b[bIndex] && b[a] === b[c]) {
+            return { winner: b[a], pattern };
+        }
+    }
+
+    if (b.every(cell => cell !== "")) {
+        return { winner: "draw", pattern: [] };
+    }
+
+    return null;
+}
+
+function addArcadePoints(amount, result) {
+    let points = Number(localStorage.getItem("arcadePoints") || 0);
+    points += amount;
+    localStorage.setItem("arcadePoints", points);
+
+    let played = Number(localStorage.getItem("arcadePlayed") || 0);
+    localStorage.setItem("arcadePlayed", played + 1);
+
+    let history = JSON.parse(localStorage.getItem("arcadeHistory") || "[]");
+
+    history.unshift({
+        game: "Tic Tac Toe",
+        result: result,
+        points: amount,
+        date: new Date().toISOString()
+    });
+
+    localStorage.setItem("arcadeHistory", JSON.stringify(history.slice(0, 30)));
+}
+
+function finishGame(result) {
+    gameActive = false;
+    aiThinking = false;
+
+    if (result.winner === "draw") {
+        scores.draw++;
+        $("status").textContent = t("draw");
+
+        if (mode === "ai") {
+            addArcadePoints(3, "Draw");
+        } else {
+            addArcadePoints(3, "Draw");
+        }
+    } else {
+        scores[result.winner]++;
+        $("status").textContent =
+            result.winner === "X" ? t("xWins") : t("oWins");
+
+        if (mode === "ai") {
+            if (result.winner === "X") {
+                $("status").textContent = t("youWin");
+                addArcadePoints(10, "Win");
+            } else {
+                $("status").textContent = t("youLose");
+                addArcadePoints(0, "Loss");
+            }
+        } else {
+            addArcadePoints(10, "Win");
+        }
+    }
+
+    result.pattern.forEach(index => {
+        document.querySelectorAll(".cell")[index].classList.add("winner");
+    });
+
+    updateScores();
+    renderBoard();
+}
+
+function makeMove(index) {
+    if (!gameActive || board[index] || aiThinking) return;
+
+    board[index] = currentPlayer;
+
+    const result = getWinner();
+
+    if (result) {
+        finishGame(result);
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+    renderBoard();
+    updateStatus();
+
+    if (mode === "ai" && currentPlayer === "O" && gameActive) {
+        aiThinking = true;
+        renderBoard();
+        updateStatus();
+
+        setTimeout(() => {
+            if (!gameActive) return;
+
+            const aiMove = getAIMove();
+
+            if (aiMove !== -1) {
+                board[aiMove] = "O";
+            }
+
+            aiThinking = false;
+
+            const aiResult = getWinner();
+
+            if (aiResult) {
+                finishGame(aiResult);
+                return;
+            }
+
+            currentPlayer = "X";
+            renderBoard();
+            updateStatus();
+        }, 450);
+    }
+}
+
+function getAIMove() {
+    if (difficulty === "easy") {
+        const empty = board
+            .map((value, index) => value === "" ? index : -1)
+            .filter(index => index !== -1);
+
+        return empty[Math.floor(Math.random() * empty.length)];
+    }
+
+    if (difficulty === "medium") {
+        const win = findWinningMove("O");
+        if (win !== -1) return win;
+
+        const block = findWinningMove("X");
+        if (block !== -1) return block;
+
+        if (board[4] === "") return 4;
+
+        const corners = [0, 2, 6, 8].filter(i => board[i] === "");
+        if (corners.length) {
+            return corners[Math.floor(Math.random() * corners.length)];
+        }
+
+        const empty = board
+            .map((v, i) => v === "" ? i : -1)
+            .filter(i => i !== -1);
+
+        return empty[Math.floor(Math.random() * empty.length)];
+    }
+
+    let bestScore = -Infinity;
+    let bestMove = -1;
+
+    for (let i = 0; i < 9; i++) {
+        if (board[i] === "") {
+            board[i] = "O";
+            const score = minimax(board, 0, false);
+            board[i] = "";
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestMove = i;
+            }
+        }
+    }
+
+    return bestMove;
+}
+
+function findWinningMove(player) {
+    for (let i = 0; i < 9; i++) {
+        if (board[i] === "") {
+            board[i] = player;
+            const result = getWinner();
+            board[i] = "";
+
+            if (result && result.winner === player) {
+                return i;
+            }
+        }
+    }
+
+    return -1;
+}
+
+function minimax(b, depth, isMaximizing) {
+    const result = getWinner(b);
+
+    if (result) {
+        if (result.winner === "O") return 10 - depth;
+        if (result.winner === "X") return depth - 10;
+        return 0;
+    }
+
+    if (isMaximizing) {
+        let best = -Infinity;
+
+        for (let i = 0; i < 9; i++) {
+            if (b[i] === "") {
+                b[i] = "O";
+                best = Math.max(best, minimax(b, depth + 1, false));
+                b[i] = "";
+            }
+        }
+
+        return best;
+    } else {
+        let best = Infinity;
+
+        for (let i = 0; i < 9; i++) {
+            if (b[i] === "") {
+                b[i] = "X";
+                best = Math.min(best, minimax(b, depth + 1, true));
+                b[i] = "";
+            }
+        }
+
+        return best;
+    }
+}
+
+function newRound() {
+    board = Array(9).fill("");
+    currentPlayer = "X";
+    gameActive = true;
+    aiThinking = false;
+
+    renderBoard();
+    updateStatus();
+}
+
+function resetScores() {
+    scores = { X: 0, O: 0, draw: 0 };
+    updateScores();
+    newRound();
+}
+
+function setMode(newMode) {
+    mode = newMode;
+
+    $("aiMode").classList.toggle("active", mode === "ai");
+    $("twoMode").classList.toggle("active", mode === "two");
+    $("difficultyArea").style.display = mode === "ai" ? "block" : "none";
+
+    resetScores();
+}
+
+function setDifficulty(level) {
+    difficulty = level;
+
+    $("easyBtn").classList.toggle("active", level === "easy");
+    $("mediumBtn").classList.toggle("active", level === "medium");
+    $("hardBtn").classList.toggle("active", level === "hard");
+
+    newRound();
+}
+
+document.querySelectorAll(".cell").forEach((cell, index) => {
+    cell.addEventListener("click", () => makeMove(index));
+});
+
+$("aiMode").addEventListener("click", () => setMode("ai"));
+$("twoMode").addEventListener("click", () => setMode("two"));
+
+$("easyBtn").addEventListener("click", () => setDifficulty("easy"));
+$("mediumBtn").addEventListener("click", () => setDifficulty("medium"));
+$("hardBtn").addEventListener("click", () => setDifficulty("hard"));
+
+$("restart").addEventListener("click", newRound);
+$("reset").addEventListener("click", resetScores);
+
+$("languageBtn").addEventListener("click", () => {
+    setLanguage(language === "en" ? "fa" : "en");
+});
+
+$("backBtn").addEventListener("click", () => {
+    window.location.href = "index.html";
+});
+
+setLanguage(language);
+updateScores();
+renderBoard();
+updateStatus();
+</script>
+
+</body>
+</html>
